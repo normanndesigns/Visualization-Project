@@ -2125,9 +2125,28 @@
   let zoomedIn = false;
   let animationFrame = null;
 
-  document.addEventListener('keydown', function(event) {
+
+  document.addEventListener('mouseover', (e) => {
+    const part = e.target.closest(
+      Object.keys(SVGInformation.backgrounds)
+        .map(id => `#${id}`)
+        .join(", ")
+    );
+
+    if(part == null && !zoomedIn) {
+      clearHighlights()
+      return
+    }
+    
+    if(!zoomedIn) {
+      const backgroundId = SVGInformation.backgrounds[part.id];
+      document.getElementById(backgroundId)?.classList.add("selected");
+    }
+  })
+
+  document.addEventListener('keydown', (e) => {
     // Check if the pressed key is Escape
-    if ((event.key === 'Escape' || event.key === ' ' || event.key === 'Enter') && zoomedIn) {
+    if ((e.key === 'Escape' || e.key === ' ' || e.key === 'Enter') && zoomedIn) {
       zoomedIn = false
       animateZoom({
         x: initial.x,
