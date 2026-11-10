@@ -3,6 +3,10 @@
   <head>
     <meta charset="utf-8" />
     <style>
+      :root {
+        --background: #F2F0EF; /* global scope */
+      }
+
       body {
         margin: 0;
         display: flex;
@@ -111,7 +115,7 @@
         left: 0px;
         /* display: flex; */
         display: none;
-        background-color: #F2F0EF;
+        background-color: var(--background);
         font-size: 0.9em;
       }
 
@@ -139,7 +143,7 @@
       }
     </style>
   </head>
-  <body>
+  <body id="body">
     <div id="clickableTextArea">
       <ul>
         <li data-navbar="Engine">1. Engines - The Design Challenge</li>
@@ -3421,11 +3425,11 @@
   let navbar = document.getElementById(`clickableTextArea`);
   let close_btn = document.getElementById(`close_btn`);
 
-  document.addEventListener('DOMContentLoaded', () => {
-      document.body.focus();
-  });
+  // document.addEventListener('DOMContentLoaded', () => {
+  //     document.body.focus();
+  // });
 
-  document.body.tabIndex = -1;
+  // document.body.tabIndex = -1;
 
 
   document.addEventListener('mouseover', (e) => {
@@ -3479,6 +3483,16 @@
       navbar?.classList.add('hide');
       zoomToPart(elem);
     }
+    
+  if (e.key === "ArrowDown") {
+      e.preventDefault();
+      window.parent.scrollToNextSection();
+  }
+
+  if (e.key === "ArrowUp") {
+      e.preventDefault();
+      window.parent.scrollToPreviousSection();
+  }
   });
 
   document.addEventListener('click', (e) => {

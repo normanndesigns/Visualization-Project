@@ -1,93 +1,159 @@
 
-(function () {
-    function initializeScrollNavigation() {
-        const sections = document.querySelectorAll(".section");
-        const dotsContainer = document.getElementById("scroll-dots");
-        const scrollUp = document.getElementById("scroll-up");
-        const scrollDown = document.getElementById("scroll-down");
+const navigation = {
+    currentSection: 0,
+    sections: [],
+    sectionElements: [],
+    dots: [],
+    scrollUp: null,
+    scrollDown: null
+};
 
-        // Wait until Dash has rendered everything
-        if (!sections.length || !dotsContainer || !scrollUp || !scrollDown) {
-            return false;
+function updateFocus() {
+    const section = navigation.sectionElements[navigation.currentSection];
+
+    if (!section) return;
+
+    if (section.id === "section_plane") {
+        const iframe = document.getElementById("plane_frame");
+
+        if (iframe) {
+            iframe.tabIndex = -1;
+            iframe.focus();
         }
 
-        // Prevent duplicate initialization
-        if (dotsContainer.dataset.initialized === "true") {
-            return true;
-        }
+        return;
+    }
+}
 
-        dotsContainer.dataset.initialized = "true";
-        let currentSection = 0;
 
-        // Generate navigation dots
-        sections.forEach((_, index) => {
-            const dot = document.createElement("button");
+function updateNavigation() {
+    navigation.dots.forEach((dot, i) => {
+        dot.classList.toggle(
+            "active",
+            i === navigation.currentSection
+        );
+    });
 
-            dot.className = "scroll-dot";
-            dot.addEventListener("click", function () {
-                scrollToSection(index);
-            });
+    navigation.scrollUp.disabled = navigation.currentSection === 0;
+    navigation.scrollDown.disabled = navigation.currentSection === navigation.sections.length - 1;
 
-            dotsContainer.appendChild(dot);
+    updateFocus();
+}
 
-        });
+function scrollToSection(index) {
+    const { sections } = navigation;
 
-        const dots = dotsContainer.querySelectorAll(".scroll-dot");
+    navigation.currentSection = Math.max(0, Math.min(index, sections.length - 1));
 
-        // Scroll to a specific section
-        function scrollToSection(index) {
-            index = Math.max(0, Math.min(index, sections.length - 1));
-            currentSection = index;
-            sections[index].scrollIntoView({
-                behavior: "smooth",
-                block: "start"
-            });
+    sections[navigation.currentSection].scrollIntoView({
+        behavior: "smooth",
+        block: "start"
+    });
 
-            updateNavigation();
-        }
+    updateNavigation();
+}
 
-        // Update navigation appearance
-        function updateNavigation() {
-            dots.forEach((dot, index) => {
-                dot.classList.toggle("active", index === currentSection);
-            });
-            scrollUp.disabled = currentSection === 0;
-            scrollDown.disabled = currentSection === sections.length - 1;
-        }
 
-        // Up arrow
-        scrollUp.addEventListener("click", function () {
-            scrollToSection(currentSection - 1);
-        });
+function scrollToNextSection() {
+    scrollToSection(navigation.currentSection + 1);
+}
 
-        // Down arrow
-        scrollDown.addEventListener("click", function () {
-            scrollToSection(currentSection + 1);
-        });
+function scrollToPreviousSection() {
+    scrollToSection(navigation.currentSection - 1);
+}
 
-        // Detect which section is currently visible
-        const observer = new IntersectionObserver(entries => {
-            entries.forEach(entry => {
-                if (entry.isIntersecting) {
-                    const index = Array.from(sections).indexOf(entry.target);
-                    currentSection = index;
-                    updateNavigation();
-                }
-            });
-        }, {
-            threshold: 0.6
-        });
 
-        sections.forEach(section => observer.observe(section));
-        updateNavigation();
+function initializeScrollNavigation() {
+    const sections = document.querySelectorAll(".section");
+    const dotsContainer = document.getElementById("scroll-dots");
+    const scrollUp = document.getElementById("scroll-up");
+    const scrollDown = document.getElementById("scroll-down");
 
+    // Wait for Dash to render components
+    if (!sections.length || !dotsContainer || !scrollUp || !scrollDown) {
+        return false;
+    }
+
+    // Prevent duplicate initialization
+    if (dotsContainer.dataset.initialized === "true") {
         return true;
     }
 
-    // Try immediately
-    if (initializeScrollNavigation()) return;
+    dotsContainer.dataset.initialized = "true";
 
-    // Watch for Dash rendering its components
+    // Initialize shared state
+    navigation.sections = Array.from(sections);
+    navigation.sectionElements = document.querySelectorAll('[id^="section_"]');
+    navigation.scrollUp = scrollUp;
+    navigation.scrollDown = scrollDown;
+    navigation.currentSection = 0;
+    navigation.dots = [];
+
+    // Create navigation dots
+    navigation.sections.forEach((_, i) => {
+        const dot = document.createElement("button");
+
+        dot.className = "scroll-dot";
+        dot.addEventListener("click", () => scrollToSection(i));
+
+        dotsContainer.appendChild(dot);
+        navigation.dots.push(dot);
+    });
+
+    // Navigation arrows
+    scrollUp.addEventListener("click", scrollToPreviousSection);
+    scrollDown.addEventListener("click", scrollToNextSection);
+
+    // Keyboard navigation
+    document.addEventListener("keydown", (e) => {
+        if (
+            ["INPUT", "TEXTAREA", "SELECT"].includes(e.target.tagName) ||
+            e.target.isContentEditable
+        ) {
+            return;
+        }
+
+        if (e.key === "ArrowUp") {
+            e.preventDefault();
+            scrollToPreviousSection();
+        }
+
+        if (e.key === "ArrowDown") {
+            e.preventDefault();
+            scrollToNextSection();
+        }
+    });
+
+    // Track visible sections
+    const observer = new IntersectionObserver(entries => {
+        entries.forEach(({ target, isIntersecting, intersectionRatio }) => {
+            if (!isIntersecting || intersectionRatio < 0.6) return;
+
+            const index = navigation.sections.indexOf(target);
+
+            if (index !== -1 && index !== navigation.currentSection) {
+                navigation.currentSection = index;
+                updateNavigation();
+            }
+        });
+    }, {
+        threshold: [0.6]
+    });
+
+    navigation.sections.forEach(section => observer.observe(section));
+
+    updateNavigation();
+
+    return true;
+}
+
+
+window.scrollToNextSection = scrollToNextSection;
+window.scrollToPreviousSection = scrollToPreviousSection;
+window.scrollToSection = scrollToSection;
+
+
+if (!initializeScrollNavigation()) {
     const mutationObserver = new MutationObserver(() => {
         if (initializeScrollNavigation()) {
             mutationObserver.disconnect();
@@ -98,5 +164,4 @@
         childList: true,
         subtree: true
     });
-
-})();
+}

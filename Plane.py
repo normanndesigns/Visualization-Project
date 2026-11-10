@@ -7,39 +7,36 @@ import plotly.express as px
 
 bg_color = '#F2F0EF'
 
-airbus = pd.read_csv('./dataset/airbus_gross_orders.csv')
-boeing = pd.read_csv('./dataset/boeing_gross_orders.csv', sep='\t')
+airbusData = pd.read_csv('./dataset/airbus_gross_orders.csv')
+boeingData = pd.read_csv('./dataset/boeing_gross_orders.csv', sep='\t')
 
 
 # Airbus
-airbus['Date'] = pd.to_datetime(
-    airbus['Month'],
-    format='%b %Y',
-    errors='coerce'
+airbusData['Date'] = pd.to_datetime(
+    airbusData['Month'],
+    format='%b %Y'
 )
-airbus = airbus[['Date', 'Airbus A320 family gross orders']]
-airbus = airbus.rename(columns={ 
-    'Airbus A320 family gross orders': 'Orders'
-})
-airbus['Manufacturer'] = 'Airbus'
+airbusData = airbusData[['Date', 'Airbus A320 family gross orders']]
+airbusData = airbusData.rename(
+    columns={'Airbus A320 family gross orders': 'Orders'}
+)
+airbusData['Manufacturer'] = 'Airbus'
 
 
 # Boeing
-boeing['Date'] = pd.to_datetime(
-    boeing['Order Year'].astype(str) + '-' +
-    boeing['Order Month'].astype(str),
-    format='%Y-%b',
-    errors='coerce'
+boeingData['Date'] = pd.to_datetime(
+    boeingData['Order Month'].astype(str) + '-' + boeingData['Order Year'].astype(str),
+    format='%b-%Y'
 )
-boeing = (boeing.groupby('Date', as_index=False)['Quantity'].sum())
-boeing = boeing.groupby("Date")["Quantity"].sum().reset_index()
-boeing = boeing.rename(columns={"Quantity": "Orders"})
-boeing['Manufacturer'] = 'Boeing'
+boeingData = (boeingData.groupby('Date', as_index=False)['Quantity'].sum())
+boeingData = boeingData.groupby("Date")["Quantity"].sum().reset_index()
+boeingData = boeingData.rename(columns={"Quantity": "Orders"})
+boeingData['Manufacturer'] = 'Boeing'
 
 
 # Orders
 orders = pd.concat(
-    [airbus, boeing],
+    [airbusData, boeingData],
     ignore_index=True
 )
 orders = orders.sort_values('Date')
@@ -92,9 +89,16 @@ app = Dash()
 
 app.layout = html.Div([
     html.Section([
+        html.H1('Boeing 737 Max Crisis')
+    ],
+        style={'color':'#000000'},
+        id='section_header',
+        className='section'
+    ),
+    html.Section([
         # Aircraft iframe
         html.Iframe(
-            id='plane-frame',
+            id='plane_frame',
             src='/assets/plane.html',
             style={
                 'width': '100%',
@@ -103,7 +107,8 @@ app.layout = html.Div([
             }
         )
     ],
-        className='section'
+        className='section',
+        id='section_plane'
     ),
     html.Section([
         # Airbus vs Boeing orders chart
@@ -116,7 +121,8 @@ app.layout = html.Div([
             style={'width': '90%', 'height': '100vh'}
         )
     ],
-        className='section'
+        className='section',
+        id='section_gross_orders'
     ),
     # Scroll navigation
     html.Nav([

@@ -1,7 +1,15 @@
+:root {
+  --background: #F2F0EF; /* global scope */
+}
+
 * {
   box-sizing: border-box;
   margin: 0;
   padding: 0;
+}
+
+*:focus{
+    outline: none;
 }
 
 html {
@@ -10,7 +18,7 @@ html {
 
 body {
   margin: 0px;
-  background-color: #f2f0ef;
+  background-color: var(--background);
 }
 
 .section {
