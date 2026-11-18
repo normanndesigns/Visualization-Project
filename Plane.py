@@ -8,151 +8,161 @@ import plotly.express as px
 bg_color = '#F2F0EF'
 grid_color = '#EAE5E4'
 graph_border_color = '#AFAFAF'
-
-# airbusData = pd.read_csv('./dataset/airbus_gross_orders.csv')
-# boeingData = pd.read_csv('./dataset/boeing_gross_orders.csv', sep='\t')
-
-
-# # Airbus
-# airbusData['Date'] = pd.to_datetime(
-#     airbusData['Month'],
-#     format='%b %Y'
-# )
-# airbusData = airbusData[['Date', 'Airbus A320 family gross orders']]
-# airbusData = airbusData.rename(
-#     columns={'Airbus A320 family gross orders': 'Orders'}
-# )
-# airbusData['Manufacturer'] = 'Airbus'
+airbus_color = '#FF5722'
+boeing_color = '#007BFF'
 
 
-# # Boeing
-# boeingData['Date'] = pd.to_datetime(
-#     boeingData['Order Month'].astype(str) + '-' + boeingData['Order Year'].astype(str),
-#     format='%b-%Y'
-# )
-# boeingData = (boeingData.groupby('Date', as_index=False)['Quantity'].sum())
-# boeingData = boeingData.groupby("Date")["Quantity"].sum().reset_index()
-# boeingData = boeingData.rename(columns={"Quantity": "Orders"})
-# boeingData['Manufacturer'] = 'Boeing'
+airbusData = pd.read_csv('./dataset/airbus_gross_orders.csv')
+boeingData = pd.read_csv('./dataset/boeing_gross_orders.csv')
 
 
-# # Orders
-# orders = pd.concat(
-#     [airbusData, boeingData],
-#     ignore_index=True
-# )
-# orders = orders.sort_values('Date')
-
-# orders = orders.loc[
-#     (orders['Date'] >= '2015-01-01') & (orders['Date'] < '2026-01-01')
-# ]
-
-
-# fig = px.line(
-#     orders,
-#     x='Date',
-#     y='Orders',
-#     color='Manufacturer',
-#     title='Monthly Gross Aircraft Orders: Airbus vs Boeing',
-#     labels={
-#         'Date': 'Timeline',
-#         'Orders': 'Number of Orders',
-#         'Manufacturer': 'Manufacturer'
-#     },
-#     color_discrete_map={
-#         'Airbus': '#E63946',
-#         'Boeing': '#2563EB'
-#     }
-# )
-
-# fig.update_layout(
-#     template='plotly_white',
-#     hovermode='x unified',
-#     xaxis_title='Timeline',
-#     yaxis_title='Number of Orders',
-#     legend_title='Manufacturer',
-#     paper_bgcolor=bg_color,
-#     plot_bgcolor=bg_color,
-# )
-
-# fig.update_xaxes(
-#     tickformatstops=[
-#         dict(dtickrange=[None, "M1"], value="%b %Y"),
-#         dict(dtickrange=["M1", "M12"], value="%b %Y"),
-#         dict(dtickrange=["M12", None], value="%Y")
-#     ],
-#     # Timeline slider at the bottom?
-#     rangeslider_visible=True
-# )
-
-# Load dataset
-df = pd.read_csv("./dataset/fleet_orders.csv")
-
-# Clean column names
-# df.columns = df.columns.str.strip()
-
-# Ensure year and orders are numeric
-# df["year"] = pd.to_numeric(df["year"], errors="coerce")
-# df["orders_net"] = pd.to_numeric(df["orders_net"], errors="coerce")
-
-# Filter Airbus A320 and Boeing 737
-filtered = df[
-    (
-        (df["manufacturer"] == "Airbus") &
-        (df["aircraft_family"] == "A320 family")
-    ) |
-    (
-        (df["manufacturer"] == "Boeing") &
-        (df["aircraft_family"] == "737")
-    )
-].copy()
-
-# Aggregate annual net orders
-plot_data = (
-    filtered
-    .groupby(["year", "manufacturer"], as_index=False)
-    ["orders_net"]
-    .sum()
+# Airbus
+# Gross Orders
+AirbusGrossOrders = airbusData.copy()
+AirbusGrossOrders['Date'] = pd.to_datetime(
+    AirbusGrossOrders['Month'],
+    format='%b %Y'
 )
 
-# Create Plotly figure
-annualNetOrders = px.line(
-    plot_data,
-    x="year",
-    y="orders_net",
-    color="manufacturer",
-    markers=True,
+AirbusGrossOrders = AirbusGrossOrders[['Date', 'Airbus A320 family gross orders']]
+AirbusGrossOrders = AirbusGrossOrders.rename(
+    columns={'Airbus A320 family gross orders': 'Orders'}
+)
+AirbusGrossOrders['Manufacturer'] = 'Airbus'
+
+# Net Orders
+AirbusNetOrders = airbusData.copy()
+AirbusNetOrders['Date'] = pd.to_datetime(
+    AirbusNetOrders['Month'],
+    format='%b %Y'
+)
+
+AirbusNetOrders = AirbusNetOrders[
+    ['Date', 'Total net orders', 'Cancellations']
+]
+AirbusNetOrders['Manufacturer'] = 'Airbus'
+
+# Boeing
+# Gross Orders
+BoeingGrossOrders = boeingData.copy()
+BoeingGrossOrders['Date'] = pd.to_datetime(
+    BoeingGrossOrders['Month'],
+    format='%b %Y'
+)
+BoeingGrossOrders = BoeingGrossOrders[['Date', 'Boeing 737 family gross orders']]
+BoeingGrossOrders = BoeingGrossOrders.rename(
+    columns={'Boeing 737 family gross orders': 'Orders'}
+)
+BoeingGrossOrders['Manufacturer'] = 'Boeing'
+
+# Net Orders
+BoeingNetOrders = boeingData.copy()
+BoeingNetOrders['Date'] = pd.to_datetime(
+    BoeingNetOrders['Month'],
+    format='%b %Y'
+)
+
+BoeingNetOrders = BoeingNetOrders[
+    ['Date', 'Total net orders', 'Cancellations']
+]
+BoeingNetOrders['Manufacturer'] = 'Boeing'
+
+
+# Orders
+orders = pd.concat([AirbusGrossOrders, BoeingGrossOrders], ignore_index=True)
+orders = orders.sort_values('Date')
+orders = orders.loc[(orders['Date'] >= '2015-01-01') & (orders['Date'] < '2025-01-01')]
+
+fig_orders = px.line(
+    orders,
+    x='Date',
+    y='Orders',
+    color='Manufacturer',
+    title='Monthly Gross Aircraft Orders: Airbus vs Boeing',
     labels={
-        "year": "Year",
-        "orders_net": "Net Orders",
-        "manufacturer": "Manufacturer"
+        'Date': 'Timeline',
+        'Orders': 'Number of Orders',
+        'Manufacturer': 'Manufacturer'
     },
     color_discrete_map={
-        "Airbus": "#FF8000",
-        "Boeing": "#005A9C"
-    },
-    title="Annual Net Orders: Airbus A320 vs Boeing 737"
+        'Airbus': airbus_color,
+        'Boeing': boeing_color
+    }
 )
 
-annualNetOrders.update_layout(
-    template="plotly_white",
-    hovermode="x unified",
-    legend_title="Manufacturer",
-    xaxis=dict(
-        title="Year",
-        dtick=1
-    ),
-    yaxis=dict(
-        title="Net Orders",
-        rangemode="tozero"
-    ),
-    margin=dict(l=60, r=40, t=80, b=60),
+fig_orders.update_layout(
+    template='plotly_white',
+    hovermode='x unified',
+    xaxis_title='Timeline',
+    yaxis_title='Number of Orders',
+    legend_title='Manufacturer',
     paper_bgcolor=bg_color,
-    plot_bgcolor=bg_color
+    plot_bgcolor=bg_color,
 )
 
-annualNetOrders.update_xaxes(showline=True, linewidth=2, linecolor=graph_border_color, gridcolor=grid_color)
-annualNetOrders.update_yaxes(showline=True, linewidth=2, linecolor=graph_border_color, gridcolor=grid_color)
+fig_orders.update_xaxes(
+    tickformatstops=[
+        dict(dtickrange=[None, "M1"], value="%b %Y"),
+        dict(dtickrange=["M1", "M12"], value="%b %Y"),
+        dict(dtickrange=["M12", None], value="%Y")
+    ],
+    # Timeline slider at the bottom?
+    rangeslider_visible=True
+)
+fig_orders.update_layout(font=dict(family='dpdorkdiary'))
+
+# Cancellations
+netOrders  = pd.concat([AirbusNetOrders, BoeingNetOrders], ignore_index=True)
+netOrders  = netOrders .sort_values('Date')
+netOrders  = netOrders .loc[(netOrders ['Date'] >= '2015-01-01') & (netOrders ['Date'] < '2025-01-01')]
+
+fig_net_orders = px.line(
+    netOrders,
+    x='Date',
+    y='Total net orders',
+    color='Manufacturer',
+    custom_data=['Cancellations'],
+    title='Monthly net orders: Airbus vs Boeing',
+    labels={
+        'Date': 'Timeline',
+        'Total net orders': 'Number of Net Orders',
+        'Manufacturer': 'Manufacturer'
+    },
+    color_discrete_map={
+        'Airbus': airbus_color,
+        'Boeing': boeing_color
+    }
+)
+
+# Custom hover information
+fig_net_orders.update_traces(
+    hovertemplate=
+    '<b>%{fullData.name}</b><br>' +
+    'Date: %{x|%b %Y}<br>' +
+    'Net Orders: %{y:,.0f}<br>' +
+    'Cancellations: %{customdata[0]:,.0f}' +
+    '<extra></extra>'
+)
+
+fig_net_orders.update_layout(
+    template='plotly_white',
+    hovermode='x unified',
+    xaxis_title='Timeline',
+    yaxis_title='Number of Net Orders',
+    legend_title='Manufacturer',
+    paper_bgcolor=bg_color,
+    plot_bgcolor=bg_color,
+    font=dict(family='dpdorkdiary')
+)
+
+fig_net_orders.update_xaxes(
+    tickformatstops=[
+        dict(dtickrange=[None, "M1"], value="%b %Y"),
+        dict(dtickrange=["M1", "M12"], value="%b %Y"),
+        dict(dtickrange=["M12", None], value="%Y")
+    ],
+    # rangeslider_visible=True
+)
 
 app = Dash()
 
@@ -190,18 +200,10 @@ app.layout = html.Div([
         id='section_plane'
     ),
     html.Section([
-        # Airbus vs Boeing orders chart
-        # dcc.Graph(
-        #     id='Gross_Aircraft_Order',
-        #     figure=fig,
-        #     config={
-        #             'displayModeBar': False
-        #     },
-        #     style={'width': '90%', 'height': '100vh'}
-        # )
+        #Airbus vs Boeing orders chart
         dcc.Graph(
-            id="orders-line-chart",
-            figure=annualNetOrders,
+            id='Gross_Aircraft_Order',
+            figure=fig_orders,
             config={
                     'displayModeBar': False
             },
@@ -210,6 +212,20 @@ app.layout = html.Div([
     ],
         className='section',
         id='section_gross_orders'
+    ),
+    html.Section([
+        #Airbus vs Boeing cancellations
+        dcc.Graph(
+            id='Cancellations',
+            figure=fig_net_orders,
+            config={
+                    'displayModeBar': False
+            },
+            style={'width': '90%', 'height': '100vh'}
+        )
+    ],
+        className='section',
+        id='section_cancellations'
     ),
     # Scroll navigation
     html.Nav([

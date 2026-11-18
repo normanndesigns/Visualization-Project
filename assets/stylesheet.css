@@ -1,3 +1,13 @@
+@font-face {
+    font-family: "montez";
+    src: url("/assets/Fonts/montez/Montez-Regular.ttf");
+}
+
+@font-face {
+    font-family: "dpdorkdiary";
+    src: url("/assets/Fonts/dpdorkdiary-font/Dpdorkdiary-P267.ttf");
+}
+
 :root {
   --background: #F2F0EF; /* global scope */
 }
@@ -6,6 +16,7 @@
   box-sizing: border-box;
   margin: 0;
   padding: 0;
+  font-family: 'dpdorkdiary', sans-serif;
 }
 
 *:focus{
