@@ -8,6 +8,11 @@ const navigation = {
     scrollDown: null
 };
 
+function hideInfobox() {
+    document.getElementById('net-order-info').style.display = "none";
+    return;
+}
+
 function updateFocus() {
     const section = navigation.sectionElements[navigation.currentSection];
 
@@ -106,13 +111,6 @@ function initializeScrollNavigation() {
 
     // Keyboard navigation
     document.addEventListener("keydown", (e) => {
-        if (
-            ["INPUT", "TEXTAREA", "SELECT"].includes(e.target.tagName) ||
-            e.target.isContentEditable
-        ) {
-            return;
-        }
-
         if (e.key === "ArrowUp") {
             e.preventDefault();
             scrollToPreviousSection();
@@ -165,3 +163,19 @@ if (!initializeScrollNavigation()) {
         subtree: true
     });
 }
+
+document.addEventListener('click', function(event) {
+    const graph = document.getElementById('Net_Order');
+    const infoBox = document.getElementById('net-order-info');
+
+    if (!graph || !infoBox) return;
+
+    const marker = event.target.closest('.point');
+
+    if (graph.contains(event.target) && !marker) {
+        window.dash_clientside.set_props('net-order-info', {
+            style: {display: 'none'}
+        });
+    }
+});
+
