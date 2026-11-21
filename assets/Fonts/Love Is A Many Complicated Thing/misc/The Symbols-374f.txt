@@ -1,0 +1,3 @@
+Type _ (underscore) for the solid heart
+Type | (vertical bar) for the open heart
+Type {} (curly braces) for the swirls 

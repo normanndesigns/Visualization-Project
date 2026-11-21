@@ -1,27 +1,57 @@
+@font-face {
+  font-family: "montez";
+  src: url("/assets/Fonts/montez/Montez-Regular.ttf");
+}
+
+@font-face {
+  font-family: "dpdorkdiary";
+  src: url("/assets/Fonts/dpdorkdiary-font/Dpdorkdiary-P267.ttf");
+}
+
+@font-face {
+  font-family: "inter";
+  src: url("/assets/Fonts/Inter/Inter-VariableFont_opsz\,wght.ttf");
+}
+
+@font-face {
+  font-family: "LoveIsAManyComplicatedThing";
+  src: url("/assets/Fonts/Love\ Is\ A\ Many\ Complicated\ Thing/LoveIsAManyComplicatedThing-86Pz.ttf");
+}
+
+@font-face {
+  font-family: "LosingGrip";
+  src: url("/assets/Fonts/Losing\ Grip/LosingGripRegular-YxG4.ttf");
+}
+
 :root {
-  --background: #F2F0EF; /* global scope */
+  --background: #f2f0ef;
+}
+
+body,html {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  background-color: var(--background);
 }
 
 * {
   box-sizing: border-box;
   margin: 0;
   padding: 0;
+  font-family: "LosingGrip", sans-serif;
+  font-weight:lighter;
+  color: #2a3f5f;
 }
 
-*:focus{
-    outline: none;
+*:focus {
+  outline: none;
 }
 
 html {
-    scroll-behavior: smooth;
+  scroll-behavior: smooth;
 }
 
-body {
-  margin: 0px;
-  background-color: var(--background);
-}
-
-#section_header{
+#section_header {
   display: flex;
   justify-content: center;
   flex-direction: column;
@@ -29,17 +59,18 @@ body {
   height: 100dvh;
 }
 
-#section_header > h1{
+#section_header > h1 {
   margin-bottom: 100px;
+  color: #313142;
 }
 
-#section_header > p{
-  font-size: 0.4em;
+#section_header > p {
+  font-size: 0.7em;
   width: 60%;
 }
 
 .section {
-  height: 100vh;
+  height: 100dvh;
   width: 100%;
   display: flex;
   align-items: center;
@@ -123,8 +154,151 @@ body {
   outline-offset: 4px;
 }
 
+.infobox-title {
+  font-size: 1em;
+}
+
+.infobox-text, .infobox-link {
+  font-size: 0.5em !important;
+}
+
+
+
+
 @media (max-width: 600px) {
   .scroll-navigation {
     right: 12px;
   }
+}
+
+
+
+
+
+/*      Plane       */
+#body {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-direction: column;
+}
+
+#Plane {
+  width: auto;
+  height: calc(100dvh - 150px);
+  padding-left: 100px;
+}
+
+#close_btn {
+  position: fixed;
+  top: 25px;
+  right: 25px;
+  display: none;
+  width: 35px;
+}
+
+#close_btn:hover {
+  cursor: pointer;
+}
+
+[id$="_Hover"]:not([id$="_Text_Hover"]) {
+  opacity: 0;
+  cursor: pointer;
+  transition: opacity 0.2s ease-in-out;
+}
+
+[id^="Text_For_"] {
+  opacity: 0;
+  cursor: default;
+  transition: opacity 0.2s ease-in-out;
+}
+
+.selected {
+  opacity: 0.3 !important;
+}
+
+.show {
+  opacity: 1 !important;
+}
+
+.hide {
+  display: none !important;
+}
+
+.flex {
+  display: flex !important;
+}
+
+#keyboard_guide_wrapper {
+  display: flex;
+  align-items: center;
+  font-size: 1.6em;
+}
+
+#keyboard_guide > p,
+#mouse_guide > p {
+  margin-top: 0;
+}
+
+#keyboard_guide {
+  margin-right: 30px;
+}
+
+.guide_btns {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.guide_btns > span {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-direction: column;
+}
+
+.guide_btns > span:nth-of-type(2) {
+  padding-left: 20px;
+  padding-right: 20px;
+}
+
+.guide_btns > span > img {
+  height: 50px;
+}
+
+.guide_btns > span > p {
+  margin: 0;
+}
+
+#clickableTextArea {
+  position: absolute;
+  top: 0px;
+  left: 0px;
+  /* display: flex; */
+  display: none;
+  background-color: var(--background);
+  font-size: 0.9em;
+}
+
+#clickableTextArea > ul {
+  list-style-type: none;
+  padding-left: 5px;
+  padding-top: 5px;
+  margin: 0;
+}
+#clickableTextArea > ul > li {
+  padding: 10px;
+  border-bottom: 1px solid #7f7f7f;
+  padding-right: 45px;
+}
+#clickableTextArea > ul > li:hover {
+  cursor: pointer;
+  background-color: #e0e0e0;
+}
+
+#clickableTextArea > ul > li::after {
+  content: "⟩";
+  position: absolute;
+  right: 0;
+  padding-right: 15px;
 }
