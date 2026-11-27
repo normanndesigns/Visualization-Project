@@ -6,16 +6,12 @@ import pandas as pd
 import plotly.express as px
 import plotly.graph_objects as go
 from Spike_data import spike_dates
-import plotly.graph_objects as go
-from Spike_data import spike_dates
 
 bg_color = '#F2F0EF'
 grid_color = '#EAE5E4'
 graph_border_color = '#AFAFAF'
 airbus_color = '#FF5722'
 boeing_color = '#007BFF'
-font_family = 'LosingGrip'
-font_color = '#2a3f5f'
 font_family = 'LosingGrip'
 font_color = '#2a3f5f'
 
@@ -25,7 +21,6 @@ boeingData = pd.read_csv('./dataset/boeing_gross_orders.csv')
 
 
 # Net Orders
-AirbusNetOrders = airbusData
 AirbusNetOrders = airbusData
 AirbusNetOrders['Date'] = pd.to_datetime(
     AirbusNetOrders['Month'],
@@ -38,7 +33,6 @@ AirbusNetOrders = AirbusNetOrders[
 AirbusNetOrders['Manufacturer'] = 'Airbus'
 
 # Net Orders
-BoeingNetOrders = boeingData
 BoeingNetOrders = boeingData
 BoeingNetOrders['Date'] = pd.to_datetime(
     BoeingNetOrders['Month'],
@@ -64,30 +58,12 @@ netOrders = netOrders.loc[
 netOrders = netOrders.sort_values(
     ['Manufacturer', 'Date']
 )
-# Cancellations
-netOrders = pd.concat(
-    [AirbusNetOrders, BoeingNetOrders],
-    ignore_index=True
-)
 
-netOrders = netOrders.loc[
-    (netOrders['Date'] >= '2015-01-01') &
-    (netOrders['Date'] < '2025-01-01')
-].copy()
-
-netOrders = netOrders.sort_values(
-    ['Manufacturer', 'Date']
-)
-
-fig_net_orders = px.line(
-    netOrders,
 fig_net_orders = px.line(
     netOrders,
     x='Date',
     y='Total net orders',
-    y='Total net orders',
     color='Manufacturer',
-    title='Monthly net orders: Airbus vs Boeing',
     title='Monthly net orders: Airbus vs Boeing',
     color_discrete_map={
         'Airbus': airbus_color,
@@ -97,12 +73,8 @@ fig_net_orders = px.line(
 
 # Custom hover information
 fig_net_orders.update_layout(
-# Custom hover information
-fig_net_orders.update_layout(
     template='plotly_white',
     xaxis_title='Timeline',
-    yaxis_title='Number of Net Orders',
-    hovermode='closest',
     yaxis_title='Number of Net Orders',
     hovermode='closest',
     legend_title='Manufacturer',
@@ -166,35 +138,26 @@ fig_cumulative_net_orders = px.line(
     netOrders,
     x='Date',
     y='Cumulative Net Orders',
-    y='Cumulative Net Orders',
     color='Manufacturer',
-    title='Cumulative Net Aircraft Orders: Airbus vs Boeing',
     title='Cumulative Net Aircraft Orders: Airbus vs Boeing',
     color_discrete_map={
         'Airbus': airbus_color,
         'Boeing': boeing_color
     },
-    },
 )
 
 fig_cumulative_net_orders.update_layout(
-fig_cumulative_net_orders.update_layout(
     template='plotly_white',
     hovermode="x unified",
-    hovermode="x unified",
     xaxis_title='Timeline',
-    yaxis_title='Cumulative Net Orders',
     yaxis_title='Cumulative Net Orders',
     legend_title='Manufacturer',
     paper_bgcolor=bg_color,
     plot_bgcolor=bg_color,
     title_font=dict(size=24),
     font=dict(family=font_family, size=16)
-    title_font=dict(size=24),
-    font=dict(family=font_family, size=16)
 )
 
-fig_cumulative_net_orders.update_xaxes(
 fig_cumulative_net_orders.update_xaxes(
     tickformatstops=[
         dict(dtickrange=[None, "M1"], value="%b %Y"),
@@ -202,16 +165,6 @@ fig_cumulative_net_orders.update_xaxes(
         dict(dtickrange=["M12", None], value="%Y")
     ],
     # rangeslider_visible=True
-)
-
-fig_cumulative_net_orders.update_traces(
-    mode="lines", 
-    customdata=netOrders[['Cancellations']].values,
-    hovertemplate=
-    '<b>%{fullData.name}</b><br>' +
-    'Cumulative Net Orders: %{y:,.0f}<br>' +
-    'Monthly Cancellations: %{customdata[0]:,.0f}' +
-    '<extra></extra>'
 )
 
 fig_cumulative_net_orders.update_traces(
@@ -261,34 +214,12 @@ app.layout = html.Div([
     ),
     html.Section([
         #Airbus vs Boeing net orders
-        #Airbus vs Boeing net orders
         dcc.Graph(
-            id='Net_Order',
-            figure=fig_net_orders,
             id='Net_Order',
             figure=fig_net_orders,
             config={
                     'displayModeBar': False
             },
-            style={'width': '100vw', 'height': '100vh'}
-        ),
-        html.Div(
-            id='net-order-info',
-            style={
-                'display': 'none',
-                'position': 'absolute',
-                'top': '100px',
-                'right': '50px',
-                'backgroundColor': 'white',
-                'border': '1px solid #ccc',
-                'borderRadius': '10px',
-                'padding': '15px 20px',
-                'boxShadow': '0 4px 12px rgba(0,0,0,0.15)',
-                'zIndex': '1000',
-                'width': '250px'
-            }
-        ),
-        dcc.Store("graph_size", storage_type="memory"),
             style={'width': '100vw', 'height': '100vh'}
         ),
         html.Div(
@@ -314,24 +245,16 @@ app.layout = html.Div([
         style={
             'position': 'relative'
         }
-        id='section_net_orders',
-        style={
-            'position': 'relative'
-        }
     ),
 
     html.Section([
         #Airbus vs Boeing cummulative net order
-        #Airbus vs Boeing cummulative net order
         dcc.Graph(
-            id='Cummulative_net_order',
-            figure=fig_cumulative_net_orders,
             id='Cummulative_net_order',
             figure=fig_cumulative_net_orders,
             config={
                     'displayModeBar': False
             },
-            style={'width': '100vw', 'height': '100vh'}
             style={'width': '100vw', 'height': '100vh'}
         )
     ],

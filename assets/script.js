@@ -266,28 +266,3 @@ if (!initializeScrollNavigation()) {
         subtree: true
     });
 }
-
-
-
-document.addEventListener('click', function(e) {
-    const graph = document.getElementById('Net_Order');
-    const infoBox = document.getElementById('net-order-info');
-    const infoBoxLink = document.querySelector('.infobox-link');
-
-    if (!graph || !infoBox) return;
-
-    const marker = e.target.closest('.point');
-
-    if (graph.contains(e.target) && !marker) {
-        window.dash_clientside.set_props('net-order-info', {
-            style: {display: 'none'}
-        });
-    }   
-
-    console.log('e.target: ', e.target)
-    console.log('infoboxLink: ', infoBoxLink)
-
-    if(e.target == infoBoxLink) {
-        hideInfobox();
-    }
-});

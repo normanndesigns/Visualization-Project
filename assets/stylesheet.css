@@ -1,30 +1,11 @@
 @font-face {
   font-family: "montez";
   src: url("/assets/Fonts/montez/Montez-Regular.ttf");
-  font-family: "montez";
-  src: url("/assets/Fonts/montez/Montez-Regular.ttf");
 }
 
 @font-face {
   font-family: "dpdorkdiary";
   src: url("/assets/Fonts/dpdorkdiary-font/Dpdorkdiary-P267.ttf");
-  font-family: "dpdorkdiary";
-  src: url("/assets/Fonts/dpdorkdiary-font/Dpdorkdiary-P267.ttf");
-}
-
-@font-face {
-  font-family: "inter";
-  src: url("/assets/Fonts/Inter/Inter-VariableFont_opsz\,wght.ttf");
-}
-
-@font-face {
-  font-family: "LoveIsAManyComplicatedThing";
-  src: url("/assets/Fonts/Love\ Is\ A\ Many\ Complicated\ Thing/LoveIsAManyComplicatedThing-86Pz.ttf");
-}
-
-@font-face {
-  font-family: "LosingGrip";
-  src: url("/assets/Fonts/Losing\ Grip/LosingGripRegular-YxG4.ttf");
 }
 
 @font-face {
@@ -70,16 +51,12 @@ body,html {
 
 *:focus {
   outline: none;
-*:focus {
-  outline: none;
 }
 
 html {
   scroll-behavior: smooth;
-  scroll-behavior: smooth;
 }
 
-#section_header {
 #section_header {
   display: flex;
   justify-content: center;
@@ -89,21 +66,16 @@ html {
 }
 
 #section_header > h1 {
-#section_header > h1 {
   margin-bottom: 100px;
-  color: #313142;
   color: #313142;
 }
 
-#section_header > p {
-  font-size: 0.7em;
 #section_header > p {
   font-size: 0.7em;
   width: 60%;
 }
 
 .section {
-  height: 100dvh;
   height: 100dvh;
   width: 100%;
   display: flex;
@@ -207,17 +179,6 @@ html {
   outline: 2px solid #3498db;
   outline-offset: 4px;
 }
-
-.infobox-title {
-  font-size: 1em;
-}
-
-.infobox-text, .infobox-link {
-  font-size: 0.5em !important;
-}
-
-
-
 
 .infobox-title {
   font-size: 1em;
