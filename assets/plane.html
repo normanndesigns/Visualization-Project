@@ -1,156 +1,8 @@
 <!doctype html>
 <html>
   <head>
+    <link rel="stylesheet" href="../assets/stylesheet.css">
     <meta charset="utf-8" />
-    <style>
-      @font-face {
-          font-family: "dpdorkdiary";
-          src: url("/assets/Fonts/dpdorkdiary-font/Dpdorkdiary-P267.ttf");
-      }
-
-      :root {
-        --background: #F2F0EF; /* global scope */
-      }
-
-      * {
-        font-family: 'dpdorkdiary', sans-serif;
-      }
-      
-      body {
-        margin: 0;
-        display: flex;
-        justify-content: center;
-        align-items: center;
-        flex-direction: column;
-      }
-
-      #Plane {
-        width: auto;
-        /* height: 100dvh; */
-        height: calc(100dvh - 150px);
-        padding-left: 100px;
-      }
-
-      #close_btn {
-        position: fixed;
-        top: 25px;
-        right: 25px;
-        display: none;
-        width: 35px;
-      }
-
-      #close_btn:hover {
-        cursor: pointer;
-      }
-
-      [id$="_Hover"]:not([id$="_Text_Hover"]) {
-        opacity: 0;
-        cursor: pointer;
-        transition: opacity 0.2s ease-in-out;
-      }
-
-      [id^="Text_For_"] {
-        opacity: 0;
-        cursor: default;
-        transition: opacity 0.2s ease-in-out;
-      }
-
-      .selected {
-        opacity: 0.3 !important;
-      }
-
-      .show {
-        opacity: 1 !important;
-      }
-
-      .hide {
-        display: none !important;
-      }
-
-      .flex {
-        display: flex !important;
-      }
-
-      #keyboard_guide_wrapper {
-        display: flex;
-        align-items: center;
-      }
-
-      #keyboard_guide > p, #mouse_guide > p{
-        margin-top: 0;
-      }
-      
-      #keyboard_guide {
-        margin-right: 30px;
-      }
-
-      .guide_btns {
-        display: flex;
-        align-items: center;
-        justify-content: center;
-      }
-
-      .guide_btns > span{
-        display: flex;
-        justify-content: center;
-        align-items: center;
-        flex-direction: column;
-      }
-
-      .guide_btns > span:nth-of-type(2){
-        padding-left: 20px;
-        padding-right: 20px;
-      }
-
-      .guide_btns > span > img{
-        height: 50px;
-      }
-
-      .guide_btns > span > p{
-        margin: 0;
-      }
-
-
-
-
-
-
-
-
-
-      #clickableTextArea{
-        position: absolute;
-        top: 0px;
-        left: 0px;
-        /* display: flex; */
-        display: none;
-        background-color: var(--background);
-        font-size: 0.9em;
-      }
-
-      #clickableTextArea > ul{
-        list-style-type: none;
-        padding-left: 5px;
-        padding-top: 5px;
-        margin: 0;
-      }
-      #clickableTextArea > ul > li{
-        padding: 10px;
-        border-bottom: 1px solid #7F7F7F;
-        padding-right: 45px;
-      }
-      #clickableTextArea > ul > li:hover{
-        cursor: pointer;
-        background-color: #e0e0e0;
-      }
-
-      #clickableTextArea > ul > li::after {
-        content: "⟩";
-        position: absolute;
-        right: 0;
-        padding-right: 15px;
-      }
-    </style>
   </head>
   <body id="body">
     <div id="clickableTextArea">
@@ -177,7 +29,6 @@
         .st5{opacity:0;fill:#CD00FF;}
         .st6{fill:none;stroke:#000000;stroke-width:5;stroke-miterlimit:10;}
         .st7{fill:none;stroke:#7F7F7F;stroke-width:3;stroke-miterlimit:10;}
-        .st8{font-family:'ArialMT';}
         .st9{font-size:40px;}
         .st10{font-size:50px;}
         .st11{fill:none;stroke:#000000;stroke-width:4;stroke-miterlimit:10;}
@@ -3274,11 +3125,11 @@
   // Initialize SVG data
   const SVGInformation = {
       order: {
-        Engine: {'next': Nose, 'prev': Logo},
+        Engine: {'next': Nose, 'prev': null},
         Nose: {'next': Back_Fin, 'prev': Engine},
         Back_Fin: {'next': Cockpit, 'prev': Nose},
         Cockpit: {'next': Logo, 'prev': Back_Fin},
-        Logo: {'next': Engine, 'prev': Cockpit},
+        Logo: {'next': null, 'prev': Cockpit},
       },
       backgrounds: {
           Engine: "Engine_Hover",
@@ -3434,13 +3285,6 @@
   let navbar = document.getElementById(`clickableTextArea`);
   let close_btn = document.getElementById(`close_btn`);
 
-  // document.addEventListener('DOMContentLoaded', () => {
-  //     document.body.focus();
-  // });
-
-  // document.body.tabIndex = -1;
-
-
   document.addEventListener('mouseover', (e) => {
     const part = e.target.closest(
       Object.keys(SVGInformation.backgrounds)
@@ -3470,6 +3314,14 @@
     if (e.key === 'ArrowLeft') {
       if(zoomedIn) {
         let prev = SVGInformation.order[currentTextArea].prev;
+        if (prev == null) {
+          zoomedIn = false;
+          resetZoom()
+          clearHighlights()
+          navbar?.classList.remove('hide');
+          return
+        }
+
         let elem = document.getElementById(prev.id);
         zoomToPart(elem);
         return;
@@ -3483,6 +3335,14 @@
     if (e.key === 'ArrowRight') {
       if(zoomedIn) {
         let next = SVGInformation.order[currentTextArea].next;
+        if (next == null) {
+          zoomedIn = false;
+          resetZoom()
+          clearHighlights()
+          navbar?.classList.remove('hide');
+          return
+        }
+        
         let elem = document.getElementById(next.id);
         zoomToPart(elem);
         return;
@@ -3496,11 +3356,13 @@
   if (e.key === "ArrowDown") {
       e.preventDefault();
       window.parent.scrollToNextSection();
+      window.parent.hideInfobox();
   }
 
   if (e.key === "ArrowUp") {
       e.preventDefault();
       window.parent.scrollToPreviousSection();
+      window.parent.hideInfobox();
   }
   });
 

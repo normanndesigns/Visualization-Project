@@ -5,8 +5,55 @@ const navigation = {
     sectionElements: [],
     dots: [],
     scrollUp: null,
-    scrollDown: null
+    scrollDown: null,
+    sectionNetOrdersOverlay: false,
+    netOrdersUpdated: false
 };
+
+function fadeInNetOrdersOverlay(graph, duration=100, steps=5) {
+    const interval = duration / steps;
+
+    let step = 0;
+    const fade = setInterval(() => {
+        step++;
+        const opacity = (step / steps) * 1;
+        window.Plotly.relayout(graph, {
+            'shapes[0].opacity': opacity
+        });
+
+        if (step >= steps) {
+            clearInterval(fade);
+        }
+
+    }, interval);
+}
+
+function fadeOutNetOrdersOverlay(graph, duration=100, steps=5) {
+    const interval = duration / steps;
+
+    let step = 0;
+    const fade = setInterval(() => {
+        step++;
+        const opacity = 1 * (1 - step / steps);
+        window.Plotly.relayout(graph, {
+            'shapes[0].opacity': opacity
+        });
+
+        if (step >= steps) {
+            clearInterval(fade);
+            window.Plotly.relayout(graph, {
+                'shapes': [],
+                'xaxis.autorange': true,
+                'title.text': 'Monthly Net Orders: Airbus vs Boeing'
+            });
+        }
+    }, interval);
+}
+
+function hideInfobox() {
+    document.getElementById('net-order-info').style.display = "none";
+    return;
+}
 
 function updateFocus() {
     const section = navigation.sectionElements[navigation.currentSection];
@@ -55,10 +102,71 @@ function scrollToSection(index) {
 
 
 function scrollToNextSection() {
+    if (navigation.sections[navigation.currentSection].id === 'section_net_orders') {
+        if (!navigation.sectionNetOrdersOverlay) {
+            navigation.sectionNetOrdersOverlay = true;
+
+            const graphContainer = document.getElementById('Net_Order');
+            const graph = graphContainer?.querySelector('.js-plotly-plot');
+
+            if (!graph || !graph._fullLayout) {
+                console.warn("Net_Order graph is not ready yet");
+                return;
+            }
+
+            window.Plotly.relayout(graph, {
+                'title.text': 'Monthly Net Orders: Airbus vs Boeing (2018–2021)',
+                'xaxis.autorange': false,
+                'xaxis.dtick': 'M12',
+                'xaxis.tickformat': '%Y',
+                'xaxis.ticklabelmode': 'period',
+                'shapes': [{
+                    type: 'rect',
+                    x0: '2018-01-01',
+                    x1: '2021-01-01',
+                    y0: -250,
+                    y1: 450,
+                    xref: 'x',
+                    yref: 'y',
+                    fillcolor: 'rgba(255, 165, 0, 0.2)',
+                    opacity: 0,
+                    line: {
+                        color: 'orange',
+                        width: 2,
+                        dash: 'dash'
+                    },
+                    layer: 'above'
+                }]
+            }).then(() => {
+                fadeInNetOrdersOverlay(graph);
+            });
+
+            navigation.netOrdersUpdated = true;
+            return;
+        }
+    }
+
     scrollToSection(navigation.currentSection + 1);
 }
 
+
 function scrollToPreviousSection() {
+    if (navigation.sections[navigation.currentSection].id === 'section_net_orders') {
+        if (navigation.sectionNetOrdersOverlay) {
+            navigation.sectionNetOrdersOverlay = false;
+            navigation.netOrdersUpdated = false;
+
+            const graphContainer = document.getElementById('Net_Order');
+            const graph = graphContainer?.querySelector('.js-plotly-plot');
+            if (graph && graph._fullLayout) {
+                fadeOutNetOrdersOverlay(graph);
+            }
+
+            updateFocus();
+            return;
+        }
+    }
+
     scrollToSection(navigation.currentSection - 1);
 }
 
@@ -106,13 +214,6 @@ function initializeScrollNavigation() {
 
     // Keyboard navigation
     document.addEventListener("keydown", (e) => {
-        if (
-            ["INPUT", "TEXTAREA", "SELECT"].includes(e.target.tagName) ||
-            e.target.isContentEditable
-        ) {
-            return;
-        }
-
         if (e.key === "ArrowUp") {
             e.preventDefault();
             scrollToPreviousSection();
@@ -165,3 +266,28 @@ if (!initializeScrollNavigation()) {
         subtree: true
     });
 }
+
+
+
+document.addEventListener('click', function(e) {
+    const graph = document.getElementById('Net_Order');
+    const infoBox = document.getElementById('net-order-info');
+    const infoBoxLink = document.querySelector('.infobox-link');
+
+    if (!graph || !infoBox) return;
+
+    const marker = e.target.closest('.point');
+
+    if (graph.contains(e.target) && !marker) {
+        window.dash_clientside.set_props('net-order-info', {
+            style: {display: 'none'}
+        });
+    }   
+
+    console.log('e.target: ', e.target)
+    console.log('infoboxLink: ', infoBoxLink)
+
+    if(e.target == infoBoxLink) {
+        hideInfobox();
+    }
+});
