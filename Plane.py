@@ -36,6 +36,8 @@ boeingData = pd.read_csv('./dataset/boeing_gross_orders.csv')
 AirbusNetOrders = airbusData
 AirbusMarketShareDataset = airbusData
 AirbusMarketShareDataset['Manufacturer'] = 'Airbus'
+AirbusMarketShareDatasetYearly = airbusData
+AirbusMarketShareDatasetYearly['Manufacturer'] = 'Airbus'
 AirbusNetOrders['Date'] = pd.to_datetime(
     AirbusNetOrders['Month'],
     format='%b %Y'
@@ -50,6 +52,8 @@ AirbusNetOrders['Manufacturer'] = 'Airbus'
 BoeingNetOrders = boeingData
 BoeingMarketShareDataset = boeingData
 BoeingMarketShareDataset['Manufacturer'] = 'Boeing'
+BoeingMarketShareDatasetYearly = boeingData
+BoeingMarketShareDatasetYearly['Manufacturer'] = 'Boeing'
 BoeingNetOrders['Date'] = pd.to_datetime(
     BoeingNetOrders['Month'],
     format='%b %Y'
@@ -293,6 +297,95 @@ AirbusMarketShareDataset.update_xaxes(
 
 
 
+MarketShareDatasetYearly = pd.concat(
+    [AirbusMarketShareDatasetYearly, BoeingMarketShareDatasetYearly],
+    ignore_index=True
+)
+
+# Extract year
+MarketShareDatasetYearly['Year'] = pd.to_datetime(
+    MarketShareDatasetYearly['Date']
+).dt.year
+
+# Group gross orders by year and manufacturer
+GrossOrdersYearlyGroupedYearly = MarketShareDatasetYearly.groupby(
+    ['Year', 'Manufacturer']
+)['Gross orders'].sum().reset_index()
+
+# Pivot data
+GrossOrdersYearly = GrossOrdersYearlyGroupedYearly.pivot(
+    index='Year',
+    columns='Manufacturer',
+    values='Gross orders'
+).fillna(0)
+
+# Calculate Airbus percentage
+GrossOrdersYearly['Airbus Percentage'] = np.where(
+    (GrossOrdersYearly['Airbus'] + GrossOrdersYearly['Boeing']) == 0,
+    50,
+    (GrossOrdersYearly['Airbus'] / (GrossOrdersYearly['Airbus'] + GrossOrdersYearly['Boeing'])) * 100
+)
+
+GrossOrdersYearly['Boeing Percentage'] = 100 - GrossOrdersYearly['Airbus Percentage']
+
+GrossOrdersYearly = GrossOrdersYearly.reset_index()
+
+
+# Create figure
+AirbusMarketShareDatasetYearly = go.Figure()
+
+# Airbus
+AirbusMarketShareDatasetYearly.add_trace(go.Scatter(
+    x=GrossOrdersYearly['Year'],
+    y=GrossOrdersYearly['Airbus Percentage'],
+    name='Airbus Market Share',
+    mode='lines',
+    stackgroup='one',
+    line=dict(color=hex_to_rgba(airbus_color, 1), width=0),
+    fillcolor=hex_to_rgba(airbus_color, 1),
+    hovertemplate='%{fullData.name}: %{y:.2f}%<extra></extra>'
+))
+
+# Boeing
+AirbusMarketShareDatasetYearly.add_trace(go.Scatter(
+    x=GrossOrdersYearly['Year'],
+    y=GrossOrdersYearly['Boeing Percentage'],
+    name='Boeing Market Share',
+    mode='lines',
+    stackgroup='one',
+    line=dict(color=hex_to_rgba(boeing_color, 1), width=0),
+    fillcolor=hex_to_rgba(boeing_color, 1),
+    hovertemplate='%{fullData.name}: %{y:.2f}%<extra></extra>'
+))
+
+# Layout
+AirbusMarketShareDatasetYearly.update_layout(
+    title='Airbus vs Boeing Yearly Gross Order Market Share',
+    xaxis_title='Year',
+    yaxis_title='Market Share (%)',
+    hovermode='x unified',
+    template='plotly_white',
+    paper_bgcolor=bg_color,
+    plot_bgcolor=bg_color,
+    font=dict(family=font_family, size=16)
+)
+
+AirbusMarketShareDatasetYearly.update_yaxes(
+    ticklabelstandoff=10,
+    range=[0, 100]
+)
+
+AirbusMarketShareDatasetYearly.update_xaxes(
+    ticklabelstandoff=10,
+    dtick=1,
+    tickformat='d',
+    ticklabelmode='instant'
+)
+
+
+
+
+
 
 app = Dash()
 app.index_string = f"""
@@ -411,7 +504,22 @@ app.layout = html.Div([
     ),
 
     html.Section([
-        #Airbus vs Boeing cummulative net order
+        #Airbus vs Boeing Market Share yearly
+        dcc.Graph(
+            id='Airbus_market_share',
+            figure=AirbusMarketShareDatasetYearly,
+            config={
+                    'displayModeBar': False
+            },
+            style={'width': '100vw', 'height': '100vh'}
+        )
+    ],
+        className='section',
+        id='section_market_share'
+    ),
+
+    html.Section([
+        #Airbus vs Boeing Market Share monthly
         dcc.Graph(
             id='Airbus_market_share',
             figure=AirbusMarketShareDataset,
