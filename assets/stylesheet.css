@@ -23,21 +23,12 @@
   src: url("/assets/Fonts/Losing\ Grip/LosingGripRegular-YxG4.ttf");
 }
 
-:root {
-  --bg_color: #F2F0EF;
-  --grid_color: #EAE5E4;
-  --graph_border_color: #AFAFAF;
-  --airbus_color: #FF5722;
-  --boeing_color: #007BFF;
-  --font_family: "LosingGrip";
-  --font_color: #2a3f5f;
-}
-
 body,html {
   box-sizing: border-box;
   margin: 0;
   padding: 0;
   background-color: var(--bg_color);
+  overflow-y: hidden;
 }
 
 * {
@@ -47,6 +38,7 @@ body,html {
   font-family: var(--font_family), sans-serif;
   font-weight:lighter;
   color: var(--font_color);
+  -webkit-font-smoothing: antialiased;
 }
 
 *:focus {
@@ -210,7 +202,7 @@ html {
 }
 
 #Plane {
-  width: auto;
+  width: 100vw;
   height: calc(100dvh - 150px);
   padding-left: 100px;
 }
@@ -240,7 +232,7 @@ html {
 }
 
 .selected {
-  opacity: 0.3 !important;
+  opacity: 0.4 !important;
 }
 
 .show {
@@ -327,22 +319,4 @@ html {
   position: absolute;
   right: 0;
   padding-right: 15px;
-}
-
-
-
-
-
-
-
-
-/* Initial state */
-.selection-overlay {
-    opacity: 0;
-    transition: opacity 1.5s ease-in-out;
-}
-
-/* Activated when section enters viewport */
-.selection-overlay.visible {
-    opacity: 1;
 }

@@ -10,6 +10,16 @@ const navigation = {
     netOrdersUpdated: false
 };
 
+function hex_to_rgba(hexColor, alpha) {
+    hexColor = hexColor.replace(/^#/, '');
+
+    const r = parseInt(hexColor.slice(0, 2), 16);
+    const g = parseInt(hexColor.slice(2, 4), 16);
+    const b = parseInt(hexColor.slice(4, 6), 16);
+
+    return `RGBA(${r},${g},${b},${alpha})`;
+}
+
 function fadeInNetOrdersOverlay(graph, duration=100, steps=5) {
     const interval = duration / steps;
 
@@ -116,23 +126,23 @@ function scrollToNextSection() {
 
             window.Plotly.relayout(graph, {
                 'title.text': 'Monthly Net Orders: Airbus vs Boeing (2018–2021)',
-                'xaxis.autorange': false,
                 'xaxis.dtick': 'M12',
-                'xaxis.tickformat': '%Y',
+                'xaxis.tick0': '2015-01-01',
+                'xaxis.tickformat': '%b %Y',
                 'xaxis.ticklabelmode': 'period',
                 'shapes': [{
                     type: 'rect',
                     x0: '2018-01-01',
                     x1: '2021-01-01',
                     y0: -250,
-                    y1: 450,
+                    y1: 850,
                     xref: 'x',
                     yref: 'y',
-                    fillcolor: 'rgba(255, 165, 0, 0.2)',
+                    fillcolor: hex_to_rgba(window.getComputedStyle(document.body).getPropertyValue('--highlight_color'), 0.2),
                     opacity: 0,
                     line: {
                         color: 'orange',
-                        width: 2,
+                        width: 0,
                         dash: 'dash'
                     },
                     layer: 'above'
@@ -221,6 +231,15 @@ function initializeScrollNavigation() {
 
         if (e.key === "ArrowDown") {
             e.preventDefault();
+            scrollToNextSection();
+        }
+    });
+
+    // Scroll navigation
+    document.addEventListener("wheel", (e) => {
+        if (e.deltaY < 0) {
+            scrollToPreviousSection();
+        } else {
             scrollToNextSection();
         }
     });

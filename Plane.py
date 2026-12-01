@@ -2,6 +2,7 @@
 # Import packages
 from dash import Dash, dcc, html, Input, Output, callback, no_update, State, ctx
 import copy
+import numpy as np
 import pandas as pd
 import plotly.express as px
 import plotly.graph_objects as go
@@ -10,11 +11,22 @@ from Spike_data import spike_dates
 bg_color = '#F2F0EF'
 grid_color = '#EAE5E4'
 graph_border_color = '#AFAFAF'
+# airbus_color = '#0044C2'
+# boeing_color = '#EF4DC7'
 airbus_color = '#FF5722'
-boeing_color = '#007BFF'
+boeing_color = '#0044C2'
 font_family = 'LosingGrip'
 font_color = '#2a3f5f'
+highlight_color = '#cd00ff'
 
+def hex_to_rgba(hex_color, alpha=1.0):
+    hex_color = hex_color.lstrip('#')
+
+    r = int(hex_color[0:2], 16)
+    g = int(hex_color[2:4], 16)
+    b = int(hex_color[4:6], 16)
+
+    return f'RGBA({r},{g},{b},{alpha})'
 
 airbusData = pd.read_csv('./dataset/airbus_gross_orders.csv')
 boeingData = pd.read_csv('./dataset/boeing_gross_orders.csv')
@@ -22,6 +34,8 @@ boeingData = pd.read_csv('./dataset/boeing_gross_orders.csv')
 
 # Net Orders
 AirbusNetOrders = airbusData
+AirbusMarketShareDataset = airbusData
+AirbusMarketShareDataset['Manufacturer'] = 'Airbus'
 AirbusNetOrders['Date'] = pd.to_datetime(
     AirbusNetOrders['Month'],
     format='%b %Y'
@@ -34,6 +48,8 @@ AirbusNetOrders['Manufacturer'] = 'Airbus'
 
 # Net Orders
 BoeingNetOrders = boeingData
+BoeingMarketShareDataset = boeingData
+BoeingMarketShareDataset['Manufacturer'] = 'Boeing'
 BoeingNetOrders['Date'] = pd.to_datetime(
     BoeingNetOrders['Month'],
     format='%b %Y'
@@ -44,7 +60,6 @@ BoeingNetOrders = BoeingNetOrders[
 ]
 BoeingNetOrders['Manufacturer'] = 'Boeing'
 
-# Cancellations
 netOrders = pd.concat(
     [AirbusNetOrders, BoeingNetOrders],
     ignore_index=True
@@ -58,6 +73,8 @@ netOrders = netOrders.loc[
 netOrders = netOrders.sort_values(
     ['Manufacturer', 'Date']
 )
+
+
 
 fig_net_orders = px.line(
     netOrders,
@@ -89,15 +106,7 @@ fig_net_orders.update_layout(
             color=font_color
         ),
         bgcolor='white',
-        # bordercolor='grey'
     )
-)
-
-fig_net_orders.update_xaxes(
-    dtick='M12',
-    tickformat='%Y',
-    ticklabelmode='period'
-    # rangeslider_visible=True
 )
 
 for manufacturer, events in spike_dates.items():
@@ -124,8 +133,12 @@ for manufacturer, events in spike_dates.items():
         )
     )
 
-
-
+fig_net_orders.update_xaxes(
+    dtick="M12",
+    tick0="2015-01-01",
+    tickformat="%b %Y",
+    ticklabelmode='period'
+)
 
 
 # Cummulative Net Orders
@@ -159,16 +172,14 @@ fig_cumulative_net_orders.update_layout(
 )
 
 fig_cumulative_net_orders.update_xaxes(
-    tickformatstops=[
-        dict(dtickrange=[None, "M1"], value="%b %Y"),
-        dict(dtickrange=["M1", "M12"], value="%b %Y"),
-        dict(dtickrange=["M12", None], value="%Y")
-    ],
-    # rangeslider_visible=True
+    dtick="M12",
+    tick0="2015-01-01",
+    tickformat="%b %Y",
+    ticklabelmode='period'
 )
 
 fig_cumulative_net_orders.update_traces(
-    mode="lines", 
+    mode="lines",
     customdata=netOrders[['Cancellations']].values,
     hovertemplate=
     '<b>%{fullData.name}</b><br>' +
@@ -177,8 +188,145 @@ fig_cumulative_net_orders.update_traces(
     '<extra></extra>'
 )
 
-app = Dash()
+#Overlay
+fig_cumulative_net_orders.add_shape(
+    type='rect',
+    x0='2018-01-01',
+    x1='2021-01-01',
+    y0=-250,
+    y1=8000,
+    xref='x',
+    yref='y',
+    fillcolor=hex_to_rgba(highlight_color, 0.2),
+    opacity=1,
+    line=dict(
+        color='orange',
+        width=0,
+        dash='dash'
+    ),
+    layer='above'
+)
 
+
+
+
+
+
+
+MarketShareDataset = pd.concat(
+    [AirbusMarketShareDataset, BoeingMarketShareDataset],
+    ignore_index=True
+)
+
+GrossOrdersGrouped = MarketShareDataset.groupby(
+    ['Date', 'Manufacturer']
+)['Gross orders'].sum().reset_index()
+
+
+
+GrossOrders = GrossOrdersGrouped.pivot(
+    index='Date',
+    columns='Manufacturer',
+    values='Gross orders'
+).fillna(0)
+
+# Calculate Airbus percentage
+GrossOrders['Airbus Percentage'] = np.where(
+    (GrossOrders['Airbus'] + GrossOrders['Boeing']) == 0,
+    50,
+    (GrossOrders['Airbus'] / (GrossOrders['Airbus'] + GrossOrders['Boeing'])) * 100
+)
+GrossOrders['Boeing Percentage'] = 100 - GrossOrders['Airbus Percentage']
+GrossOrders = GrossOrders.reset_index()
+
+
+AirbusMarketShareDataset = go.Figure()
+
+# Airbus
+AirbusMarketShareDataset.add_trace(go.Scatter(
+    x=GrossOrders['Date'],
+    y=GrossOrders['Airbus Percentage'],
+    name='Airbus Market Share',
+    mode='lines',
+    stackgroup='one',
+    line=dict(color=hex_to_rgba(airbus_color, 1), width=0),
+    fillcolor=hex_to_rgba(airbus_color, 1),
+    hovertemplate='%{fullData.name}: %{y:.2f}%<extra></extra>'
+))
+
+# Boeing
+AirbusMarketShareDataset.add_trace(go.Scatter(
+    x=GrossOrders['Date'],
+    y=GrossOrders['Boeing Percentage'],
+    name='Boeing Market Share',
+    mode='lines',
+    stackgroup='one',
+    line=dict(color=hex_to_rgba(boeing_color, 1), width=0),
+    fillcolor=hex_to_rgba(boeing_color, 1),
+    hovertemplate='%{fullData.name}: %{y:.2f}%<extra></extra>'
+))
+
+AirbusMarketShareDataset.update_layout(
+    title='Airbus vs Boeing Gross Order Market Share',
+    xaxis_title='Month',
+    yaxis_title='Market Share (%)',
+    hovermode='x unified',
+    template='plotly_white',
+    paper_bgcolor=bg_color,
+    plot_bgcolor=bg_color,
+    font=dict(family=font_family, size=16)
+)
+
+AirbusMarketShareDataset.update_yaxes(
+    ticklabelstandoff=10,
+    range=[0, 100]
+)
+AirbusMarketShareDataset.update_xaxes(
+    ticklabelstandoff=10,
+    dtick="M12",
+    tick0="2015-01-01",
+    tickformat="%b %Y",
+    ticklabelmode='period'
+)
+
+
+
+
+
+
+app = Dash()
+app.index_string = f"""
+<!DOCTYPE html>
+<html>
+    <head>
+        {{%metas%}}
+        <title>Boeing 737 Max Crisis</title>
+        {{%favicon%}}
+        {{%css%}}
+
+        <style>
+            :root {{
+            --bg_color: {bg_color};
+            --grid_color: {grid_color};
+            --graph_border_color: {graph_border_color};
+            --airbus_color: {airbus_color};
+            --boeing_color: {boeing_color};
+            --font_family: {font_family};
+            --font_color: {font_color};
+            --highlight_color: {highlight_color};
+            }}
+        </style>
+    </head>
+    <body>
+        {{%app_entry%}}
+        <footer>
+            {{%config%}}
+            {{%scripts%}}
+            {{%renderer%}}
+        </footer>
+    </body>
+</html>
+"""
 app.layout = html.Div([
     html.Section([
         html.H1('Boeing 737 Max Crisis',
@@ -261,6 +409,21 @@ app.layout = html.Div([
         className='section',
         id='section_cancellations'
     ),
+
+    html.Section([
+        #Airbus vs Boeing cummulative net order
+        dcc.Graph(
+            id='Airbus_market_share',
+            figure=AirbusMarketShareDataset,
+            config={
+                    'displayModeBar': False
+            },
+            style={'width': '100vw', 'height': '100vh'}
+        )
+    ],
+        className='section',
+        id='section_market_share'
+    ),
     # Scroll navigation
     html.Nav([
         # Up arrow
@@ -292,8 +455,8 @@ app.layout = html.Div([
     'display': 'flex',
     'justifyContent': 'center',
     'alignItems': 'center',
-    'flexDirection': 'column', 
-    'padding': '0'   
+    'flexDirection': 'column',
+    'padding': '0'
 })
 
 
@@ -327,7 +490,7 @@ def display_click_data(clickData, graph_size):
     formatted_date = pd.to_datetime(point['x']).strftime('%b %Y')
     manufacturer = "None"
     if(point['curveNumber'] == 2 or point['curveNumber'] == 0):
-        manufacturer = 'Airbus' 
+        manufacturer = 'Airbus'
     elif(point['curveNumber'] == 3 or point['curveNumber'] == 1):
         manufacturer = 'Boeing'
 
