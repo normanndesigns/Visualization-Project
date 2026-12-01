@@ -144,6 +144,72 @@ fig_net_orders.update_xaxes(
     ticklabelmode='period'
 )
 
+fig_net_orders.add_vline(
+    x='2018-10-01',
+    line_width=2,
+    line_dash='dash',
+    line_color=hex_to_rgba(font_color),
+)
+fig_net_orders.add_annotation(
+    x='2018-10-01',
+    y=0.8,
+    xref='x',
+    yref='paper',
+    text='Lion Air accident: October 29, 2018',
+    textangle=-90,
+    showarrow=False,
+    xanchor='right',
+    yanchor='middle',
+    font=dict(size=22, color='black')
+)
+
+
+fig_net_orders.add_vline(
+    x='2019-03-01',
+    line_width=2,
+    line_dash='dash',
+    line_color=hex_to_rgba(font_color),
+)
+fig_net_orders.add_annotation(
+    x='2019-03-01',
+    y=0.8,
+    xref='x',
+    yref='paper',
+    text='Ethiopian Airlines accident: March 10, 2019',
+    textangle=-90,
+    showarrow=False,
+    xanchor='right',
+    yanchor='middle',
+    font=dict(size=22, color='black')
+)
+
+
+fig_net_orders.add_vline(
+    x='2020-01-01',
+    line_width=2,
+    line_dash='dash',
+    line_color=hex_to_rgba(font_color),
+)
+fig_net_orders.add_annotation(
+    x='2020-01-01',
+    y=0.8,
+    xref='x',
+    yref='paper',
+    text='COVID-19',
+    textangle=-90,
+    showarrow=False,
+    xanchor='right',
+    yanchor='middle',
+    font=dict(size=22, color='black')
+)
+
+
+
+
+
+
+
+
 
 # Cummulative Net Orders
 netOrders['Cumulative Net Orders'] = (
@@ -172,7 +238,27 @@ fig_cumulative_net_orders.update_layout(
     paper_bgcolor=bg_color,
     plot_bgcolor=bg_color,
     title_font=dict(size=24),
-    font=dict(family=font_family, size=16)
+    font=dict(family=font_family, size=16),
+    # annotations=[dict(
+    #     text=(
+    #         'This overlay represents the 2018–2020 period.<br>'
+    #         'The Boeing 737 MAX crashes occurred during this period,<br>'
+    #         'followed by the COVID-19 pandemic.'
+    #     ),
+    #     x='2019-07-01',
+    #     y=7700,
+    #     xref='x',
+    #     yref='y',
+    #     showarrow=False,
+    #     xanchor='center',
+    #     yanchor='top',
+    #     align='center',
+    #     font=dict(
+    #         size=22,
+    #         color='black'
+    #     ),
+    #     borderpad=4
+    # )]
 )
 
 fig_cumulative_net_orders.update_xaxes(
@@ -192,24 +278,83 @@ fig_cumulative_net_orders.update_traces(
     '<extra></extra>'
 )
 
-#Overlay
-fig_cumulative_net_orders.add_shape(
-    type='rect',
-    x0='2018-01-01',
-    x1='2021-01-01',
-    y0=-250,
-    y1=8000,
-    xref='x',
-    yref='y',
-    fillcolor=hex_to_rgba(highlight_color, 0.2),
-    opacity=1,
-    line=dict(
-        color='orange',
-        width=0,
-        dash='dash'
-    ),
-    layer='above'
+fig_cumulative_net_orders.add_vline(
+    x='2018-10-01',
+    line_width=2,
+    line_dash='dash',
+    line_color=hex_to_rgba(font_color),
 )
+fig_cumulative_net_orders.add_annotation(
+    x='2018-10-01',
+    y=0.8,
+    xref='x',
+    yref='paper',
+    text='Lion Air accident: October 29, 2018',
+    textangle=-90,
+    showarrow=False,
+    xanchor='right',
+    yanchor='middle',
+    font=dict(size=22, color='black')
+)
+
+
+fig_cumulative_net_orders.add_vline(
+    x='2019-03-01',
+    line_width=2,
+    line_dash='dash',
+    line_color=hex_to_rgba(font_color),
+)
+fig_cumulative_net_orders.add_annotation(
+    x='2019-03-01',
+    y=0.8,
+    xref='x',
+    yref='paper',
+    text='Ethiopian Airlines accident: March 10, 2019',
+    textangle=-90,
+    showarrow=False,
+    xanchor='right',
+    yanchor='middle',
+    font=dict(size=22, color='black')
+)
+
+fig_cumulative_net_orders.add_vline(
+    x='2020-01-01',
+    line_width=2,
+    line_dash='dash',
+    line_color=hex_to_rgba(font_color),
+)
+fig_cumulative_net_orders.add_annotation(
+    x='2020-01-01',
+    y=0.8,
+    xref='x',
+    yref='paper',
+    text='COVID-19',
+    textangle=-90,
+    showarrow=False,
+    xanchor='right',
+    yanchor='middle',
+    font=dict(size=22, color='black')
+)
+
+
+# #Overlay
+# fig_cumulative_net_orders.add_shape(
+#     type='rect',
+#     x0='2018-01-01',
+#     x1='2021-01-01',
+#     y0=-250,
+#     y1=8000,
+#     xref='x',
+#     yref='y',
+#     fillcolor=hex_to_rgba(highlight_color, 0.2),
+#     opacity=1,
+#     line=dict(
+#         color='orange',
+#         width=0,
+#         dash='dash'
+#     ),
+#     layer='above'
+# )
 
 
 
