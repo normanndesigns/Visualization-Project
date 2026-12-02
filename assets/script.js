@@ -113,91 +113,96 @@ function scrollToSection(index) {
 
 
 function scrollToNextSection() {
-    // if (navigation.sections[navigation.currentSection].id === 'section_net_orders') {
-    //     if (!navigation.sectionNetOrdersOverlay) {
-    //         navigation.sectionNetOrdersOverlay = true;
+    if (navigation.sections[navigation.currentSection].id === 'section_net_orders') {
+        // if (!navigation.sectionNetOrdersOverlay) {
+        //     navigation.sectionNetOrdersOverlay = true;
 
-    //         const graphContainer = document.getElementById('Net_Order');
-    //         const graph = graphContainer?.querySelector('.js-plotly-plot');
+        //     const graphContainer = document.getElementById('Net_Order');
+        //     const graph = graphContainer?.querySelector('.js-plotly-plot');
 
-    //         if (!graph || !graph._fullLayout) {
-    //             console.warn("Net_Order graph is not ready yet");
-    //             return;
-    //         }
+        //     if (!graph || !graph._fullLayout) {
+        //         console.warn("Net_Order graph is not ready yet");
+        //         return;
+        //     }
 
-    //         window.Plotly.relayout(graph, {
-    //             'title.text': 'Monthly Net Orders: Airbus vs Boeing (2018–2021)',
-    //             'xaxis.dtick': 'M12',
-    //             'xaxis.tick0': '2015-01-01',
-    //             'xaxis.tickformat': '%b %Y',
-    //             'xaxis.ticklabelmode': 'period',
+        //     const annotations = [...(graph.layout.annotations || [])];
 
-    //             annotations: [{
-    //                 text: 'This overlay represents the 2018–2020 period.<br>' +
-    //                       'The Boeing 737 MAX crashes occurred during this period,<br>' +
-    //                       'followed by the COVID-19 pandemic.',
-    //                 x: '2019-07-01',
-    //                 y: 800,
-    //                 xref: 'x',
-    //                 yref: 'y',
-    //                 showarrow: false,
-    //                 xanchor: 'center',
-    //                 yanchor: 'top',
-    //                 align: 'center',
-    //                 font: {
-    //                     size: 22,
-    //                     color: 'black'
-    //                 },
-    //                 // bgcolor: 'rgba(255,255,255,0.65)',
-    //                 borderpad: 4
-    //             }],
+        //     // Add explanatory annotation
+        //     annotations.unshift({
+        //         text: 'The shaded area marks the grounding of the 737 MAX, from March 2019<br>' +
+        //               'until the US Federal Aviation Administration cleared the aircraft to fly<br>' +
+        //               'again in November 2020. During these 20 months, not a single 737 MAX<br>' +
+        //               'was allowed to carry passengers, and Boeing could not deliver any new ones.<br>' +
+        //               'In 2019, Boeing recorded more cancellations than new orders for the<br>' + 
+        //               'first time in decades. Airbus, in contrast, continued to win large orders.',
+        //         x: '2019-07-01',
+        //         y: 1500,
+        //         xref: 'x',
+        //         yref: 'y',
+        //         showarrow: false,
+                
+        //         yanchor: 'top',
 
-    //             'shapes': [{
-    //                 type: 'rect',
-    //                 x0: '2018-01-01',
-    //                 x1: '2021-01-01',
-    //                 y0: -250,
-    //                 y1: 850,
-    //                 xref: 'x',
-    //                 yref: 'y',
-    //                 fillcolor: hex_to_rgba(window.getComputedStyle(document.body).getPropertyValue('--highlight_color'), 0.2),
-    //                 opacity: 0,
-    //                 line: {
-    //                     color: 'orange',
-    //                     width: 0,
-    //                     dash: 'dash'
-    //                 },
-    //                 layer: 'above'
-    //             }]
-    //         }).then(() => {
-    //             fadeInNetOrdersOverlay(graph);
-    //         });
+        //         font: {
+        //             size: 22,
+        //             color: hex_to_rgba(window.getComputedStyle(document.body).getPropertyValue('--font_color'), 1)
+        //         },
+        //         borderpad: 4
+        //     });
 
-    //         navigation.netOrdersUpdated = true;
-    //         return;
-    //     }
-    // }
+        //     window.Plotly.relayout(graph, {
+        //         'title.text': 'Monthly Net Orders: Airbus vs Boeing (2018 - 2020)',
+        //         'xaxis.dtick': 'M12',
+        //         'xaxis.tick0': '2015-01-01',
+        //         'xaxis.tickformat': '%b %Y',
+        //         'xaxis.ticklabelmode': 'period',
+        //         annotations: annotations,
+        //         shapes: [{
+        //             type: 'rect',
+        //             x0: '2018-01-01',
+        //             x1: '2021-01-01',
+        //             y0: -250,
+        //             y1: 1500,
+        //             xref: 'x',
+        //             yref: 'y',
+        //             fillcolor: hex_to_rgba(window.getComputedStyle(document.body).getPropertyValue('--highlight_color'), 0.1),
+        //             opacity: 0,
+        //             line: {
+        //                 color: 'orange',
+        //                 width: 0,
+        //                 dash: 'dash'
+        //             },
+        //             layer: 'above'
+        //         }]
+        //     }).then(() => {
+        //         fadeInNetOrdersOverlay(graph);
+        //     });
+
+        //     navigation.netOrdersUpdated = true;
+        //     return;
+        // }
+    }
 
     scrollToSection(navigation.currentSection + 1);
 }
 
 
 function scrollToPreviousSection() {
-    // if (navigation.sections[navigation.currentSection].id === 'section_net_orders') {
-    //     if (navigation.sectionNetOrdersOverlay) {
-    //         navigation.sectionNetOrdersOverlay = false;
-    //         navigation.netOrdersUpdated = false;
+    if (navigation.sections[navigation.currentSection].id === 'section_net_orders') {
+        if (navigation.sectionNetOrdersOverlay) {
+            navigation.sectionNetOrdersOverlay = false;
+            navigation.netOrdersUpdated = false;
 
-    //         const graphContainer = document.getElementById('Net_Order');
-    //         const graph = graphContainer?.querySelector('.js-plotly-plot');
-    //         if (graph && graph._fullLayout) {
-    //             fadeOutNetOrdersOverlay(graph);
-    //         }
+            const graphContainer = document.getElementById('Net_Order');
+            const graph = graphContainer?.querySelector('.js-plotly-plot');
+            if (graph && graph._fullLayout) {
+                fadeOutNetOrdersOverlay(graph);
+            }
 
-    //         updateFocus();
-    //         return;
-    //     }
-    // }
+            updateFocus();
+            return;
+        }
+    }
 
     scrollToSection(navigation.currentSection - 1);
 }

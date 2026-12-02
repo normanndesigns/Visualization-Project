@@ -7,14 +7,16 @@ import pandas as pd
 import plotly.express as px
 import plotly.graph_objects as go
 from Spike_data import spike_dates
+from dash.exceptions import PreventUpdate
 
 bg_color = '#F2F0EF'
 grid_color = '#EAE5E4'
 graph_border_color = '#AFAFAF'
-# airbus_color = '#0044C2'
-# boeing_color = '#EF4DC7'
-airbus_color = '#FF5722'
-boeing_color = '#0044C2'
+airbus_color = '#0044C2'
+boeing_color = '#EF4DC7'
+dot_color = '#EF4DC7'
+# airbus_color = '#FF5722'
+# boeing_color = '#0044C2'
 font_family = 'LosingGrip'
 font_color = '#2a3f5f'
 highlight_color = '#cd00ff'
@@ -85,11 +87,11 @@ fig_net_orders = px.line(
     x='Date',
     y='Total net orders',
     color='Manufacturer',
-    title='Monthly net orders: Airbus vs Boeing',
+    title='Monthly Net Orders: Airbus vs Boeing',
     color_discrete_map={
         'Airbus': airbus_color,
         'Boeing': boeing_color
-    }
+    },
 )
 
 # Custom hover information
@@ -144,15 +146,24 @@ fig_net_orders.update_xaxes(
     ticklabelmode='period'
 )
 
-fig_net_orders.add_vline(
-    x='2018-10-01',
-    line_width=2,
-    line_dash='dash',
-    line_color=hex_to_rgba(font_color),
+fig_net_orders.add_trace(
+    go.Scatter(
+        x=['2018-10-01', '2018-10-01'],
+        y=[0, 950],
+        mode='lines',
+        name='Lion Air accident',
+        line=dict(
+            width=2,
+            dash='dash',
+            color=hex_to_rgba(font_color),
+        ),
+        showlegend=True,
+        uid='lion_line',
+    )
 )
 fig_net_orders.add_annotation(
     x='2018-10-01',
-    y=0.8,
+    y=0.5,
     xref='x',
     yref='paper',
     text='Lion Air accident: October 29, 2018',
@@ -160,19 +171,29 @@ fig_net_orders.add_annotation(
     showarrow=False,
     xanchor='right',
     yanchor='middle',
-    font=dict(size=22, color='black')
+    name='lion',
+    font=dict(size=22, color=font_color),
+    visible=True,
 )
 
-
-fig_net_orders.add_vline(
-    x='2019-03-01',
-    line_width=2,
-    line_dash='dash',
-    line_color=hex_to_rgba(font_color),
+fig_net_orders.add_trace(
+    go.Scatter(
+        x=['2019-03-01', '2019-03-01'],
+        y=[0, 950],
+        mode='lines',
+        name='Ethiopian Airlines accident',
+        line=dict(
+            width=2,
+            dash='dash',
+            color=hex_to_rgba(font_color),
+        ),
+        showlegend=True,
+        uid='ethiopian_line',
+    )
 )
 fig_net_orders.add_annotation(
     x='2019-03-01',
-    y=0.8,
+    y=0.5,
     xref='x',
     yref='paper',
     text='Ethiopian Airlines accident: March 10, 2019',
@@ -180,19 +201,29 @@ fig_net_orders.add_annotation(
     showarrow=False,
     xanchor='right',
     yanchor='middle',
-    font=dict(size=22, color='black')
+    name='ethiopian',
+    font=dict(size=22, color=font_color),
+    visible=True,
 )
 
-
-fig_net_orders.add_vline(
-    x='2020-01-01',
-    line_width=2,
-    line_dash='dash',
-    line_color=hex_to_rgba(font_color),
+fig_net_orders.add_trace(
+    go.Scatter(
+        x=['2020-03-01', '2020-03-01'],
+        y=[0, 950],
+        mode='lines',
+        name='COVID-19',
+        line=dict(
+            width=2,
+            dash='dash',
+            color=hex_to_rgba(font_color),
+        ),
+        showlegend=True,
+        uid='covid_line',
+    )
 )
 fig_net_orders.add_annotation(
-    x='2020-01-01',
-    y=0.8,
+    x='2020-03-01',
+    y=0.5,
     xref='x',
     yref='paper',
     text='COVID-19',
@@ -200,9 +231,74 @@ fig_net_orders.add_annotation(
     showarrow=False,
     xanchor='right',
     yanchor='middle',
-    font=dict(size=22, color='black')
+    name='covid',
+    font=dict(size=22, color=font_color),
+    visible=True,
 )
-
+fig_net_orders.add_trace(
+    go.Scatter(
+        x=[None],
+        y=[None],
+        mode='markers',
+        marker=dict(
+            size=12,
+            color=hex_to_rgba(highlight_color, 0.3),
+            symbol='square'
+        ),
+        name='2018 - 2020 period',
+        uid='period_overlay',
+        showlegend=True,
+        visible='legendonly',
+        hoverinfo='skip'
+    )
+)
+fig_net_orders.add_annotation(
+    text=(
+        'The shaded area marks the grounding of the 737 MAX, from March 2019<br>'
+        'until the US Federal Aviation Administration cleared the aircraft to fly<br>'
+        'again in November 2020. During these 20 months, not a single 737 MAX<br>'
+        'was allowed to carry passengers, and Boeing could not deliver any new ones.<br>'
+        'In 2019, Boeing recorded more cancellations than new orders for the<br>'
+        'first time in decades. Airbus, in contrast, continued to win large orders.'
+    ),
+    x='2019-07-01',
+    y=1500,
+    xref='x',
+    yref='y',
+    showarrow=False,
+    yanchor='top',
+    font=dict(
+        size=22,
+        color=font_color  # Replace with your font color variable
+    ),
+    borderpad=4,
+    name='overlay_net',
+    visible=False,
+    
+)
+fig_net_orders.update_layout(
+    shapes=[
+        dict(
+            type='rect',
+            x0='2018-01-01',
+            x1='2021-01-01',
+            y0=-250,
+            y1=8150,
+            xref='x',
+            yref='y',
+            fillcolor=hex_to_rgba(highlight_color, 0.1),
+            opacity=1,
+            line=dict(
+                color='orange',
+                width=0,
+                dash='dash'
+            ),
+            layer='above',
+            visible=False,
+            name='overlay_net'
+        )
+    ]
+)
 
 
 
@@ -239,26 +335,6 @@ fig_cumulative_net_orders.update_layout(
     plot_bgcolor=bg_color,
     title_font=dict(size=24),
     font=dict(family=font_family, size=16),
-    # annotations=[dict(
-    #     text=(
-    #         'This overlay represents the 2018–2020 period.<br>'
-    #         'The Boeing 737 MAX crashes occurred during this period,<br>'
-    #         'followed by the COVID-19 pandemic.'
-    #     ),
-    #     x='2019-07-01',
-    #     y=7700,
-    #     xref='x',
-    #     yref='y',
-    #     showarrow=False,
-    #     xanchor='center',
-    #     yanchor='top',
-    #     align='center',
-    #     font=dict(
-    #         size=22,
-    #         color='black'
-    #     ),
-    #     borderpad=4
-    # )]
 )
 
 fig_cumulative_net_orders.update_xaxes(
@@ -278,15 +354,24 @@ fig_cumulative_net_orders.update_traces(
     '<extra></extra>'
 )
 
-fig_cumulative_net_orders.add_vline(
-    x='2018-10-01',
-    line_width=2,
-    line_dash='dash',
-    line_color=hex_to_rgba(font_color),
+fig_cumulative_net_orders.add_trace(
+    go.Scatter(
+        x=['2018-10-01', '2018-10-01'],
+        y=[0, 8000],
+        mode='lines',
+        name='Lion Air accident',
+        line=dict(
+            width=2,
+            dash='dash',
+            color=hex_to_rgba(font_color),
+        ),
+        showlegend=True,
+        uid='lion_line',
+    )
 )
 fig_cumulative_net_orders.add_annotation(
     x='2018-10-01',
-    y=0.8,
+    y=0.75,
     xref='x',
     yref='paper',
     text='Lion Air accident: October 29, 2018',
@@ -294,19 +379,29 @@ fig_cumulative_net_orders.add_annotation(
     showarrow=False,
     xanchor='right',
     yanchor='middle',
-    font=dict(size=22, color='black')
+    name='lion',
+    font=dict(size=22, color=font_color),
+    visible=True,
 )
 
-
-fig_cumulative_net_orders.add_vline(
-    x='2019-03-01',
-    line_width=2,
-    line_dash='dash',
-    line_color=hex_to_rgba(font_color),
+fig_cumulative_net_orders.add_trace(
+    go.Scatter(
+        x=['2019-03-01', '2019-03-01'],
+        y=[0, 8000],
+        mode='lines',
+        name='Ethiopian Airlines accident',
+        line=dict(
+            width=2,
+            dash='dash',
+            color=hex_to_rgba(font_color),
+        ),
+        showlegend=True,
+        uid='ethiopian_line',
+    )
 )
 fig_cumulative_net_orders.add_annotation(
     x='2019-03-01',
-    y=0.8,
+    y=0.75,
     xref='x',
     yref='paper',
     text='Ethiopian Airlines accident: March 10, 2019',
@@ -314,18 +409,29 @@ fig_cumulative_net_orders.add_annotation(
     showarrow=False,
     xanchor='right',
     yanchor='middle',
-    font=dict(size=22, color='black')
+    name='ethiopian',
+    font=dict(size=22, color=font_color),
+    visible=True,
 )
 
-fig_cumulative_net_orders.add_vline(
-    x='2020-01-01',
-    line_width=2,
-    line_dash='dash',
-    line_color=hex_to_rgba(font_color),
+fig_cumulative_net_orders.add_trace(
+    go.Scatter(
+        x=['2020-03-01', '2020-03-01'],
+        y=[0, 8000],
+        mode='lines',
+        name='COVID-19',
+        line=dict(
+            width=2,
+            dash='dash',
+            color=hex_to_rgba(font_color),
+        ),
+        showlegend=True,
+        uid='covid_line',
+    )
 )
 fig_cumulative_net_orders.add_annotation(
-    x='2020-01-01',
-    y=0.8,
+    x='2020-03-01',
+    y=0.75,
     xref='x',
     yref='paper',
     text='COVID-19',
@@ -333,29 +439,50 @@ fig_cumulative_net_orders.add_annotation(
     showarrow=False,
     xanchor='right',
     yanchor='middle',
-    font=dict(size=22, color='black')
+    name='covid',
+    font=dict(size=22, color=font_color),
+    visible=True,
 )
-
-
-# #Overlay
-# fig_cumulative_net_orders.add_shape(
-#     type='rect',
-#     x0='2018-01-01',
-#     x1='2021-01-01',
-#     y0=-250,
-#     y1=8000,
-#     xref='x',
-#     yref='y',
-#     fillcolor=hex_to_rgba(highlight_color, 0.2),
-#     opacity=1,
-#     line=dict(
-#         color='orange',
-#         width=0,
-#         dash='dash'
-#     ),
-#     layer='above'
-# )
-
+fig_cumulative_net_orders.add_trace(
+    go.Scatter(
+        x=[None],
+        y=[None],
+        mode='markers',
+        marker=dict(
+            size=12,
+            color=hex_to_rgba(highlight_color, 0.3),
+            symbol='square'
+        ),
+        name='2018 - 2020 period',
+        uid='period_overlay',
+        showlegend=True,
+        visible='legendonly',
+        hoverinfo='skip'
+    )
+)
+fig_cumulative_net_orders.update_layout(
+    shapes=[
+        dict(
+            type='rect',
+            x0='2018-01-01',
+            x1='2021-01-01',
+            y0=-250,
+            y1=8150,
+            xref='x',
+            yref='y',
+            fillcolor=hex_to_rgba(highlight_color, 0.1),
+            opacity=1,
+            line=dict(
+                color='orange',
+                width=0,
+                dash='dash'
+            ),
+            layer='above',
+            visible=False,
+            name='overlay_cum'
+        )
+    ]
+)
 
 
 
@@ -552,6 +679,7 @@ app.index_string = f"""
             --font_family: {font_family};
             --font_color: {font_color};
             --highlight_color: {highlight_color};
+            --dot_color: {dot_color};
             }}
         </style>
     </head>
@@ -575,11 +703,8 @@ app.layout = html.Div([
                     'textAlign': 'center'
                 }
                 ),
-        html.P('''Lorem ipsum dolor sit amet, consectetur adipiscing elit. Maecenas tempor leo in lobortis congue. Mauris vitae ipsum sed nisi aliquet lobortis et vitae ligula. Nunc vel lacus eget tortor placerat pulvinar. Praesent justo eros, viverra eu quam vitae, viverra venenatis sapien. Praesent dictum magna augue, nec semper quam tristique a. Sed tempus nec metus at consectetur. Pellentesque viverra, sem ac sollicitudin tempor, dui odio bibendum ante, quis imperdiet massa felis ut felis. Nulla commodo posuere feugiat. Vestibulum ante ipsum primis in faucibus orci luctus et ultrices posuere cubilia curae; Integer sodales neque vitae est placerat, eget facilisis lacus iaculis. Donec porta vestibulum libero vel convallis. Cras quis ligula quam. Praesent et sem lacus.
-                Nullam non magna nisl. Sed vehicula feugiat ex, nec scelerisque velit ornare et. Vestibulum quam mi, mattis sit amet volutpat hendrerit, sagittis at arcu. Sed convallis interdum mollis. Curabitur tincidunt at metus ac bibendum. Donec a dui sit amet orci egestas sodales. Aliquam turpis metus, venenatis quis risus non, consequat facilisis neque. Suspendisse laoreet orci fermentum placerat lacinia. Nam commodo, erat sed eleifend vehicula, nulla libero ornare sapien, eget ornare felis tellus ac quam. Integer arcu ex, condimentum ut arcu ac, mollis fermentum odio. Sed dictum metus vel lacus efficitur, ac blandit mi malesuada. Nullam a nunc magna. Vivamus fermentum suscipit est. Curabitur tincidunt, odio ultrices condimentum varius, felis ligula pharetra dolor, sed porta nibh dolor ac urna.
-            ''')
+        html.P('''Two families of aircraft have shaped short-haul flying for decades: Boeing's 737 and Airbus' A320. Airlines usually stick with one of them for many years, which makes every order an important win for one manufacturer and a potential loss for the other. In 2010, Airbus introduced the A320neo, a modernised version with new, more fuel-efficient engines. Boeing needed a response. Rather than developing an entirely new aircraft, it decided to upgrade the 50-year-old 737 with new engines as well. The result was the 737 MAX, a plane that looked familiar to pilots and airlines, but behaved differently in the air. On 29 October 2018, Lion Air Flight 610 crashed into the Java Sea shortly after take-off. Less than five months later, on 10 March 2019, Ethiopian Airlines Flight 302 crashed near Addis Ababa. A total of 346 people lost their lives, and the 737 MAX was grounded worldwide just days later. How could a new aircraft from one of the world's most experienced manufacturers fail twice in such a similar way? Explore the aircraft below to discover the design decisions, hidden software and organisational failures that led to the crashes.''')
     ],
-        style={'color':'#000000'},
         id='section_header',
         className='section'
     ),
@@ -597,6 +722,12 @@ app.layout = html.Div([
     ],
         className='section',
         id='section_plane'
+    ),
+    html.Section([
+        html.P('''Now the story is yours to explore. The chart below shows the monthly net orders of the Airbus A320 family and the Boeing 737 family, which means new orders minus cancellations. When a line drops below zero, more aircraft were cancelled than ordered in that month. Some months stand out because of large orders, air shows or end-of-year deals. These can cause sudden peaks and drops, so not every change is related to the 737 MAX crisis. Click on the dots to find out what happened in these months. Take a closer look at 2019 and 2020: how did airlines react to the grounding of the 737 MAX, and how did Airbus do in the same period?''')
+    ],
+        id='section_text_between_plane_an_graph',
+        className='section'
     ),
     html.Section([
         #Airbus vs Boeing net orders
@@ -660,7 +791,7 @@ app.layout = html.Div([
         )
     ],
         className='section',
-        id='section_market_share'
+        id='section_market_share_yearly'
     ),
 
     html.Section([
@@ -727,7 +858,7 @@ app.clientside_callback(
     Input('Net_Order', 'id')
 )
 
-@callback(
+@app.callback(
     Output('net-order-info', 'children'),
     Output('net-order-info', 'style'),
     Input('Net_Order', 'clickData'),
@@ -815,6 +946,134 @@ def display_click_data(clickData, graph_size):
 
     return info_box, info_style
 
+
+app.clientside_callback(
+    """
+    function(restyle_net, restyle_cumulative, figure_net, figure_cumulative) {
+        const ctx = dash_clientside.callback_context;
+        const triggeredId = ctx.triggered_id;
+        const no_update = dash_clientside.no_update;
+
+        let restyle_data;
+        let figure;
+        let annotationMap;
+        
+        if (triggeredId === 'Net_Order') {
+            annotationMap = {
+                4: 'lion',
+                5: 'ethiopian',
+                6: 'covid',
+                7: 'overlay_net'
+            };
+
+            restyle_data = restyle_net;
+            figure = figure_net;
+        } 
+        else if (triggeredId === 'Cummulative_net_order') {
+            annotationMap = {
+                2: 'lion',
+                3: 'ethiopian',
+                4: 'covid',
+                5: 'overlay_cum'
+            };
+            restyle_data = restyle_cumulative;
+            figure = figure_cumulative;
+        } 
+        else {
+            return [no_update, no_update];
+        }
+
+        if (!restyle_data || !figure) {
+            return [no_update, no_update];
+        }
+
+        const [changes, trace_indices] = restyle_data;
+        if (!changes.visible) {
+            return [no_update, no_update];
+        }
+
+
+        const newFigure = JSON.parse(JSON.stringify(figure));
+        trace_indices.forEach((traceIndex, i) => {
+            const annotationName = annotationMap[traceIndex];
+            if (!annotationName) return;
+
+            const isVisible = changes.visible[i] !== 'legendonly';
+            newFigure.layout.shapes[0].visible = isVisible;
+            newFigure.layout.annotations.forEach(annotation => {
+                if (annotation.name === annotationName) {
+                    annotation.visible = isVisible;
+                }
+            });
+
+        });
+
+
+
+        const zoomTraceIndices = triggeredId === 'Net_Order'
+            ? [7]
+            : [5];
+
+        const zoomClicked = trace_indices.some(
+            index => zoomTraceIndices.includes(index)
+        );
+
+        if (zoomClicked) {
+            const isVisible = changes.visible[
+                trace_indices.findIndex(
+                    index => zoomTraceIndices.includes(index)
+                )
+            ] !== 'legendonly';
+
+            if (isVisible) {
+                // Zoom in
+                newFigure.layout.xaxis.range = [
+                    '2018-01-01',
+                    '2021-01-01'
+                ];
+
+                if (triggeredId === 'Net_Order') {
+
+                    newFigure.layout.yaxis.range = [-250, 1500];
+                }
+
+                if (triggeredId === 'Cummulative_net_order') {
+                    newFigure.layout.yaxis.range = [-250, 8150];
+                }
+
+                newFigure.layout.xaxis.autorange = false;
+                newFigure.layout.yaxis.autorange = false;
+
+            } else {
+                // Zoom out / restore automatic range
+                newFigure.layout.xaxis.autorange = true;
+                newFigure.layout.yaxis.autorange = true;
+
+                delete newFigure.layout.xaxis.range;
+                delete newFigure.layout.yaxis.range;
+            }
+        }
+
+
+
+        if (triggeredId === 'Net_Order') {
+            return [newFigure, no_update];
+        } else {
+            return [no_update, newFigure];
+        }
+    }
+    """,
+    Output('Net_Order', 'figure'),
+    Output('Cummulative_net_order', 'figure'),
+
+    Input('Net_Order', 'restyleData'),
+    Input('Cummulative_net_order', 'restyleData'),
+
+    State('Net_Order', 'figure'),
+    State('Cummulative_net_order', 'figure'),
+
+    prevent_initial_call=True
+)
 
 
 
