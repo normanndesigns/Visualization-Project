@@ -74,7 +74,7 @@ net_order_layout.update_xaxes(
 )
 
 net_order_layout.update_yaxes(
-    range=[-250, 1650]
+    range=[-250, 1750]
 )
 
 net_order_layout.add_trace(
@@ -210,7 +210,7 @@ net_order_layout.add_annotation(
         'in decades. Airbus, in contrast, continued to win large orders.'
     ),
     x='2019-07-01',
-    y=1650,
+    y=1750,
     xref='x',
     yref='y',
     showarrow=False,
@@ -231,7 +231,7 @@ net_order_layout.update_layout(
             x0='2018-01-01',
             x1='2021-01-01',
             y0=-250,
-            y1=1650,
+            y1=1750,
             xref='x',
             yref='y',
             fillcolor=colors.hex_to_rgba(colors.highlight_color, 0.1),

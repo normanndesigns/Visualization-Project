@@ -65,7 +65,7 @@ cumulative_net_orders_layout.add_trace(
 )
 cumulative_net_orders_layout.add_annotation(
     x='2018-10-01',
-    y=0.55,
+    y=0.75,
     xref='x',
     yref='paper',
     text='Lion Air accident: October 29, 2018',
@@ -94,7 +94,7 @@ cumulative_net_orders_layout.add_trace(
 )
 cumulative_net_orders_layout.add_annotation(
     x='2019-03-01',
-    y=0.55,
+    y=0.75,
     xref='x',
     yref='paper',
     text='Ethiopian Airlines accident: March 10, 2019',
@@ -123,7 +123,7 @@ cumulative_net_orders_layout.add_trace(
 )
 cumulative_net_orders_layout.add_annotation(
     x='2020-03-01',
-    y=0.55,
+    y=0.75,
     xref='x',
     yref='paper',
     text='COVID-19',
@@ -251,7 +251,7 @@ cumulative_net_orders_layout.add_trace(go.Scatter(
 ))
 
 # where in the projection period the note sits (0 = Oct 2018, 1 = end)
-NOTE_POS = 0.55
+NOTE_POS = 0.75
 note_date = post.index[int(len(post) * NOTE_POS)]
 note_y = (post[note_date] + real_post[note_date])/2 
 cumulative_net_orders_layout.add_trace(go.Scatter(
