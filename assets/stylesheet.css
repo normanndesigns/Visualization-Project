@@ -395,7 +395,27 @@ html {
   bottom: 50px;
   position: absolute;
   rotate: -2deg;
-  left: 26%;
+  left: 23%;
+}
+.headline:nth-of-type(8) {
+  right: 15%;
+  top: 16%;
+  rotate: -3deg;
+}
+.headline:nth-of-type(9) {
+    left: 20%;
+    top: 19%;
+    rotate: 2deg;
+}
+.headline:nth-of-type(10) {
+    left: 10%;
+    bottom: 17.5%;
+    rotate: 2deg;
+}
+.headline:nth-of-type(11) {
+  right: 9%;
+  bottom: 16%;
+  rotate: -3deg;
 }
 .headlines_center {
   display: flex;
