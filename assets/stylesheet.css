@@ -70,9 +70,41 @@ html {
   width: 60%;
 }
 
+#section_text_between_plane_an_graph {
+  position: relative;
+}
+
+.control_tower {
+  height: 100%;
+  position: absolute;
+  left: -100px;
+  bottom: -60px;
+}
+
+.ticket {
+  width: 25%; 
+  position: absolute;
+  top: -110px;
+  right: 5%;
+}
+
+.plane_flying {
+  width: 30%;
+  position: absolute;
+  bottom: -200px;
+  right: 15%;
+}
+
+.takeoff {
+  font-size: 3rem !important;
+  position: absolute;
+  bottom: 75px;
+  text-align: center;
+}
+
 #section_text_between_plane_an_graph > p {
   font-size: 2rem;
-  width: 60%;
+  width: 50%;
 }
 
 .section {

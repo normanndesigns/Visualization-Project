@@ -4,10 +4,10 @@
 /dataset/Boeing BS/
 /dataset/special events data set.xlsx
 Project.pdf
-__pycache__/
+__pycache__/*
 Backup.py
 temp
 *.psd
-callbacks/__pycache__/
-layout/__pycache__/
-utils/__pycache__/
+callbacks/__pycache__/*
+layout/__pycache__/*
+utils/__pycache__/*

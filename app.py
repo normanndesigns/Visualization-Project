@@ -101,7 +101,11 @@ app.layout = html.Div([
         id='section_plane'
     ),
     html.Section([
-        html.P('''Now the story is yours to explore. The chart below shows the monthly net orders of the Airbus A320 family and the Boeing 737 family, which means new orders minus cancellations. When a line drops below zero, more aircraft were cancelled than ordered in that month. Some months stand out because of large orders, air shows or end-of-year deals. These can cause sudden peaks and drops, so not every change is related to the 737 MAX crisis. Click on the dots to find out what happened in these months. Take a closer look at 2019 and 2020: how did airlines react to the grounding of the 737 MAX, and how did Airbus do in the same period?''')
+        html.P('''Now the story is yours to explore. The chart below shows the monthly net orders of the Airbus A320 family and the Boeing 737 family, which means new orders minus cancellations. When a line drops below zero, more aircraft were cancelled than ordered in that month. Some months stand out because of large orders, air shows or end-of-year deals. These can cause sudden peaks and drops, so not every change is related to the 737 MAX crisis. Click on the dots to find out what happened in these months. Take a closer look at 2019 and 2020: how did airlines react to the grounding of the 737 MAX, and how did Airbus do in the same period?'''),
+        html.P('''Ready for takeoff? ''', className="takeoff"),
+        html.Img(src="/assets/control_tower.svg", className="control_tower"),
+        html.Img(src="/assets/plane_flying.svg", className="plane_flying"),
+        html.Img(src="/assets/ticket.svg", className="ticket")
     ],
         id='section_text_between_plane_an_graph',
         className='section'
