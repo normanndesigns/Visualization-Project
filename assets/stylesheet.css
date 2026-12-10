@@ -357,64 +357,64 @@ html {
 }
 
 .headline:nth-of-type(1) {
-  top: 75px;
+  top: 35px;
   left: 100px;
   position: absolute;
   rotate: -5deg;
 }
 .headline:nth-of-type(2) {
-  top: 75px;
+  top: 35px;
   position: absolute;
   rotate: 0deg;
 }
 .headline:nth-of-type(3) {
-  top: 75px;
+  top: 35px;
   right: -40px;
   position: absolute;
   rotate: 5deg;
 }
 .headline:nth-of-type(4) {
-  bottom: 50px;
+  bottom: 15px;
   left: 80px;
   position: absolute;
   rotate: 5deg;
 }
 .headline:nth-of-type(5) {
-  bottom: 50px;
+  bottom: 15px;
   position: absolute;
   rotate: 5deg;
   right: 22%;
 }
 .headline:nth-of-type(6) {
-  bottom: 50px;
+  bottom: 15px;
   right: -45px;
   position: absolute;
   rotate: -5deg;
 }
 .headline:nth-of-type(7) {
-  bottom: 50px;
+  bottom: 15px;
   position: absolute;
   rotate: -2deg;
   left: 23%;
 }
 .headline:nth-of-type(8) {
   right: 15%;
-  top: 16%;
+  top: 13%;
   rotate: -3deg;
 }
 .headline:nth-of-type(9) {
     left: 20%;
-    top: 19%;
+    top: 15%;
     rotate: 2deg;
 }
 .headline:nth-of-type(10) {
     left: 10%;
-    bottom: 17.5%;
+    bottom: 15%;
     rotate: 2deg;
 }
 .headline:nth-of-type(11) {
   right: 9%;
-  bottom: 16%;
+  bottom: 13%;
   rotate: -3deg;
 }
 .headlines_center {

@@ -61,7 +61,7 @@ app.layout = html.Div([
             html.A(html.Img(src="/assets/images/washingtonpost.png"), href="https://www.washingtonpost.com/local/trafficandcommuting/boeing-737-max-crashes-were-horrific-culmination-of-errors-investigators-say/2020/09/16/72e5d226-f761-11ea-89e3-4b9efa36dc64_story.html", target="_blank", className='headline'),
             html.A(html.Img(src="/assets/images/washingtonpost.png"), href="https://www.washingtonpost.com/local/trafficandcommuting/boeing-737-max-crashes-were-horrific-culmination-of-errors-investigators-say/2020/09/16/72e5d226-f761-11ea-89e3-4b9efa36dc64_story.html", target="_blank", className='headline'),
             html.Div([
-                html.P('''"If it's Boeing, I'm not going to..." - Did the 737 MAX crashes change who airlines trust?'''),
+                html.P('''"If it's Boeing, I'm not going" - Did the 737 MAX crashes change who airlines trust?'''),
                 html.P('''Before you book your next flight, do you check which aircraft you will be flying on? After 
                           two 737 MAX crashes, many passengers started to. This project asks whether airlines
                           reacted the same way.''')
