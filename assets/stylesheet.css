@@ -91,7 +91,7 @@ html {
 .plane_flying {
   width: 30%;
   position: absolute;
-  bottom: -100px;
+  bottom: -120px;
   right: 15%;
 }
 

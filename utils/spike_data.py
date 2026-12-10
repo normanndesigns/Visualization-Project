@@ -132,6 +132,20 @@ spike_dates = {
             'Gross orders / Cancellations': 387,
             'Event': 'Chinese airlines order 292 A320neo family aircraft',
             'Source': 'https://www.ainonline.com/aviation-news/air-transport/2022-07-01/airbus-inks-orders-292-a320neos-chinese-airlines'
+        },
+        'Jun 2023': {
+            'Date': 'Jun 2023',
+            'Type': 'Spike',
+            'Gross orders / Cancellations': 814,
+            'Event': 'Airbus wins record 500-plane order from India\'s IndiGo',
+            'Source': 'https://www.cnbc.com/2023/06/19/airbus-wins-record-500-plane-order-from-indias-indigo.html'
+        },
+        'Dec 2023': {
+            'Date': 'Dec 2023',
+            'Type': 'Spike',
+            'Gross orders / Cancellations': 542,
+            'Event': 'Airbus ends “pretty exceptional” 2023 with record-high orders and strong deliveries',
+            'Source': 'https://airinsight.com/airbus-ends-pretty-exceptional-2023-with-record-high-orders-and-deliveries/'
         }
     },
 

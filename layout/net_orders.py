@@ -74,7 +74,7 @@ net_order_layout.update_xaxes(
 )
 
 net_order_layout.update_yaxes(
-    range=[-250, 1500]
+    range=[-250, 1650]
 )
 
 net_order_layout.add_trace(
@@ -202,15 +202,15 @@ net_order_layout.add_trace(
 )
 net_order_layout.add_annotation(
     text=(
-        'The shaded area marks the grounding of the 737 MAX, from March 2019<br>'
-        'until the US Federal Aviation Administration cleared the aircraft to fly<br>'
-        'again in November 2020. During these 20 months, not a single 737 MAX<br>'
-        'was allowed to carry passengers, and Boeing could not deliver any new ones.<br>'
-        'In 2019, Boeing recorded more cancellations than new orders for the<br>'
-        'first time in decades. Airbus, in contrast, continued to win large orders.'
+        'Grounding of the 737 MAX, from March 2019 until the US FAA<br>'
+        'cleared the aircraft to fly again in November 2020. During<br>'
+        'these 20 months, not a single 737 MAX was allowed to carry<br>'
+        'passengers, Boeing could not deliver new ones. In 2019, Boeing<br>'
+        'recorded more cancellations than new orders for the first time<br>'
+        'in decades. Airbus, in contrast, continued to win large orders.'
     ),
     x='2019-07-01',
-    y=1500,
+    y=1650,
     xref='x',
     yref='y',
     showarrow=False,
@@ -231,7 +231,7 @@ net_order_layout.update_layout(
             x0='2018-01-01',
             x1='2021-01-01',
             y0=-250,
-            y1=1500,
+            y1=1650,
             xref='x',
             yref='y',
             fillcolor=colors.hex_to_rgba(colors.highlight_color, 0.1),
