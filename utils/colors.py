@@ -1,8 +1,10 @@
-bg_color = '#F2F0EF'
+bg_color = '#fff'
 grid_color = '#EAE5E4'
 graph_border_color = '#AFAFAF'
-airbus_color = '#288046'
-boeing_color = "#7C3D09"
+airbus_color = '#98a03e'
+boeing_color = "#3e3584"
+# airbus_color = '#1CACAC'
+# boeing_color = "#C25236"
 # airbus_color = '#0044C2'
 # boeing_color = '#EF4DC7'
 dot_color = '#288046'
@@ -11,7 +13,7 @@ dot_color = '#288046'
 # boeing_color = '#0044C2'
 font_family = 'LosingGrip'
 font_color = '#2a3f5f'
-highlight_color = '#cd00ff'
+highlight_color = '#84889b'
 
 def hex_to_rgba(hex_color, alpha=1.0):
     hex_color = hex_color.lstrip('#')
