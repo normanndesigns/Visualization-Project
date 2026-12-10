@@ -342,3 +342,67 @@ html {
   right: 0;
   padding-right: 15px;
 }
+
+#section_headlines {
+  position: relative;
+}
+
+.headline {
+  position: absolute;
+  width: 30vw;
+}
+
+.headline > img {
+  width: 100%;
+}
+
+.headline:nth-of-type(1) {
+  top: 75px;
+  left: 100px;
+  position: absolute;
+  rotate: -5deg;
+}
+.headline:nth-of-type(2) {
+  top: 75px;
+  position: absolute;
+  rotate: 0deg;
+}
+.headline:nth-of-type(3) {
+  top: 75px;
+  right: -40px;
+  position: absolute;
+  rotate: 5deg;
+}
+.headline:nth-of-type(4) {
+  bottom: 75px;
+  left: 80px;
+  position: absolute;
+  rotate: 5deg;
+}
+.headline:nth-of-type(5) {
+  bottom: 75px;
+  position: absolute;
+  rotate: 5deg;
+  right: 22%;
+}
+.headline:nth-of-type(6) {
+  bottom: 75px;
+  right: -45px;
+  position: absolute;
+  rotate: -5deg;
+}
+.headline:nth-of-type(7) {
+  bottom: 75px;
+  position: absolute;
+  rotate: -2deg;
+  left: 26%;
+}
+.headlines_center {
+  display: flex;
+  flex-direction: column;
+  width: 45vw;
+}
+
+.headlines_center > p:last-child{
+  font-size: 2rem;
+}

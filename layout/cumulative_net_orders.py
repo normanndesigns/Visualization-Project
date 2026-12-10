@@ -152,8 +152,25 @@ cumulative_net_orders_layout.add_trace(
             color=colors.hex_to_rgba(colors.highlight_color, 0.3),
             symbol='square'
         ),
-        name='2018 - 2020 period',
+        name='2018 - 2020 Period',
         uid='period_overlay',
+        showlegend=True,
+        visible='legendonly',
+        hoverinfo='skip'
+    )
+)
+cumulative_net_orders_layout.add_trace(
+    go.Scatter(
+        x=[None],
+        y=[None],
+        mode='markers',
+        marker=dict(
+            size=12,
+            color=colors.hex_to_rgba(colors.highlight_color, 0.3),
+            symbol='square'
+        ),
+        name='COVID-19 Period',
+        uid='covid_period_overlay',
         showlegend=True,
         visible='legendonly',
         hoverinfo='skip'
@@ -179,9 +196,29 @@ cumulative_net_orders_layout.update_layout(
             layer='above',
             visible=False,
             name='overlay_cum'
+        ),
+        dict(
+            type='rect',
+            x0='2020-01-30',
+            x1='2023-05-05',
+            y0=-250,
+            y1=8150,
+            xref='x',
+            yref='y',
+            fillcolor=colors.hex_to_rgba(colors.highlight_color, 0.1),
+            opacity=1,
+            line=dict(
+                color='orange',
+                width=0,
+                dash='dash'
+            ),
+            layer='above',
+            visible=False,
+            name='overlay_covid'
         )
     ]
 )
+
 
 
 def layout():

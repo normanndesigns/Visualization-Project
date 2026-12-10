@@ -11,29 +11,43 @@ def callbacks(app):
             let restyle_data;
             let figure;
             let annotationMap;
-            
+            let shapeMap;
+
             if (triggeredId === 'Net_Order') {
                 annotationMap = {
                     4: 'lion',
                     5: 'ethiopian',
                     6: 'covid',
-                    7: 'overlay_net'
+                    7: 'overlay_net',
+                    8: 'overlay_covid'
+                };
+
+                shapeMap = {
+                    7: 0,
+                    8: 1
                 };
 
                 restyle_data = restyle_net;
                 figure = figure_net;
-            } 
-            else if (triggeredId === 'Cummulative_net_order') {
+
+            } else if (triggeredId === 'Cummulative_net_order') {
                 annotationMap = {
                     2: 'lion',
                     3: 'ethiopian',
                     4: 'covid',
-                    5: 'overlay_cum'
+                    5: 'overlay_cum',
+                    6: 'overlay_covid'
                 };
+
+                shapeMap = {
+                    5: 0,
+                    6: 1
+                };
+
                 restyle_data = restyle_cumulative;
                 figure = figure_cumulative;
-            } 
-            else {
+
+            } else {
                 return [no_update, no_update];
             }
 
@@ -42,32 +56,41 @@ def callbacks(app):
             }
 
             const [changes, trace_indices] = restyle_data;
+
             if (!changes.visible) {
                 return [no_update, no_update];
             }
 
-
             const newFigure = JSON.parse(JSON.stringify(figure));
+
             trace_indices.forEach((traceIndex, i) => {
                 const annotationName = annotationMap[traceIndex];
+
                 if (!annotationName) return;
 
                 const isVisible = changes.visible[i] !== 'legendonly';
-                newFigure.layout.shapes[0].visible = isVisible;
+
+                // Update the corresponding annotation
                 newFigure.layout.annotations.forEach(annotation => {
                     if (annotation.name === annotationName) {
                         annotation.visible = isVisible;
                     }
                 });
 
-            });
+                // Update the corresponding shape
+                const shapeIndex = shapeMap[traceIndex];
 
+                if (shapeIndex !== undefined &&
+                    newFigure.layout.shapes[shapeIndex]) {
+                    newFigure.layout.shapes[shapeIndex].visible = isVisible;
+                }
+            });
 
             if (triggeredId === 'Net_Order') {
                 return [newFigure, no_update];
-            } else {
-                return [no_update, newFigure];
             }
+
+            return [no_update, newFigure];
         }
         """,
         Output('Net_Order', 'figure'),

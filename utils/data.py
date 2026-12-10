@@ -47,38 +47,42 @@ def market_share():
     Market_share_data_boeing = boeing_data
     Market_share_data_boeing['Manufacturer'] = 'Boeing'
 
-    market_share_half_yearly = pd.concat(
+    market_share_quarterly = pd.concat(
         [Market_share_data_airbus, Market_share_data_boeing],
         ignore_index=True
     )
-    market_share_half_yearly['Period'] = pd.to_datetime(
-        market_share_half_yearly['Date']
-    ).dt.to_period('2Q').astype(str)
+    
+    market_share_quarterly['Period'] = (
+        pd.to_datetime(market_share_quarterly['Date'])
+        .dt.to_period('Q')
+        .astype(str)
+        .str.replace('Q', ' Q')
+    )
 
-    gross_orders_half_yearly_grouped = market_share_half_yearly.groupby(
+    gross_orders_quarterly_grouped = market_share_quarterly.groupby(
         ['Period', 'Manufacturer']
     )['Gross orders'].sum().reset_index()
 
-    gross_orders_half_yearly = gross_orders_half_yearly_grouped.pivot(
+    gross_orders_quarterly = gross_orders_quarterly_grouped.pivot(
         index='Period',
         columns='Manufacturer',
         values='Gross orders'
     ).fillna(0)
 
-    gross_orders_half_yearly['Airbus Percentage'] = np.where(
-        (gross_orders_half_yearly['Airbus'] + gross_orders_half_yearly['Boeing']) == 0,
+    gross_orders_quarterly['Airbus Percentage'] = np.where(
+        (gross_orders_quarterly['Airbus'] + gross_orders_quarterly['Boeing']) == 0,
         50,
-        (gross_orders_half_yearly['Airbus'] /
-        (gross_orders_half_yearly['Airbus'] + gross_orders_half_yearly['Boeing'])) * 100
+        (gross_orders_quarterly['Airbus'] /
+        (gross_orders_quarterly['Airbus'] + gross_orders_quarterly['Boeing'])) * 100
     )
 
-    gross_orders_half_yearly['Boeing Percentage'] = (
-        100 - gross_orders_half_yearly['Airbus Percentage']
+    gross_orders_quarterly['Boeing Percentage'] = (
+        100 - gross_orders_quarterly['Airbus Percentage']
     )
 
-    gross_orders_half_yearly = gross_orders_half_yearly.reset_index()
+    gross_orders_quarterly = gross_orders_quarterly.reset_index()
 
-    return gross_orders_half_yearly
+    return gross_orders_quarterly
 
 
 

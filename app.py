@@ -49,6 +49,25 @@ app.index_string = f"""
 """
 app.layout = html.Div([
     html.Section([
+            html.A(html.Img(src="/assets/images/offwhite/wcbi.png"), href="https://www.wcbi.com/boeing-posts-first-annual-loss-since-1997-on-737-max-costs/", target="_blank", className='headline'),
+            html.A(html.Img(src="/assets/images/offwhite/abcnews.png"), href="https://latency.ingest.abcnews.com/US/boeing-737-max-crash-victims-families-fear-aircraft/story?id=74321546", target="_blank", className='headline'),
+            html.A(html.Img(src="/assets/images/offwhite/spiegel.png"), href="https://www.spiegel.de/international/business/737-max-boeing-s-crashes-expose-systemic-failings-a-1282869.html", target="_blank", className='headline'),
+            html.A(html.Img(src="/assets/images/offwhite/bbc.png"), href="https://www.bbc.com/news/business-55582496?web=1", target="_blank", className='headline'),
+            html.A(html.Img(src="/assets/images/offwhite/theguardian.png"), href="https://www.theguardian.com/business/2020/mar/06/boeing-culture-concealment-fatal-737-max-crashes-report", target="_blank", className='headline'),
+            html.A(html.Img(src="/assets/images/offwhite/theguardian2.png"), href="https://www.theguardian.com/business/2020/jan/09/boeing-737-max-internal-messages", target="_blank", className='headline'),
+            html.A(html.Img(src="/assets/images/offwhite/washingtonpost.png"), href="https://www.washingtonpost.com/local/trafficandcommuting/boeing-737-max-crashes-were-horrific-culmination-of-errors-investigators-say/2020/09/16/72e5d226-f761-11ea-89e3-4b9efa36dc64_story.html", target="_blank", className='headline'),
+            html.Div([
+                html.P('''"If it's Boeing, I'm not going to..." - Did the 737 MAX crashes change who airlines trust?'''),
+                html.P('''Before you book your next flight, do you check which aircraft you will be flying on? After 
+                          two 737 MAX crashes, many passengers started to. This project asks whether airlines
+                          reacted the same way.''')
+            ],
+            className='headlines_center')
+        ],
+            id='section_headlines',
+            className='section'
+    ),
+    html.Section([
         html.H1('Boeing 737 Max Crisis',
                 style={
                     'borderBottom': '1px solid #999',
@@ -126,4 +145,9 @@ overlay_callbacks.callbacks(app)
 utils_callbacks.callbacks(app)
 
 if __name__ == '__main__':
-    app.run(debug=True, threaded=True)
+    app.run(
+        host="localhost",
+        port=8050,
+        debug=True,
+        threaded=True
+    )

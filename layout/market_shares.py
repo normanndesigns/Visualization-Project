@@ -8,7 +8,6 @@ import plotly.graph_objects as go
 market_share = data.market_shares
 market_share_layout = go.Figure()
 
-# Airbus
 market_share_layout.add_trace(go.Scatter(
     x=market_share['Period'],
     y=market_share['Airbus Percentage'],
@@ -20,7 +19,6 @@ market_share_layout.add_trace(go.Scatter(
     hovertemplate='%{fullData.name}: %{y:.2f}%<extra></extra>'
 ))
 
-# Boeing
 market_share_layout.add_trace(go.Scatter(
     x=market_share['Period'],
     y=market_share['Boeing Percentage'],
@@ -41,7 +39,7 @@ market_share_layout.update_layout(
     template='plotly_white',
     paper_bgcolor=colors.bg_color,
     plot_bgcolor=colors.bg_color,
-    font=dict(family=colors.font_family, size=16)
+    font=dict(family=colors.font_family, size=22)
 )
 
 market_share_layout.update_yaxes(
@@ -51,16 +49,15 @@ market_share_layout.update_yaxes(
 
 market_share_layout.update_xaxes(
     ticklabelstandoff=10,
-    dtick=1,
-    tickformat='d',
-    ticklabelmode='instant'
+    dtick="M3",
+    tickformat="%Y Q%q"
 )
 
 
 def layout():
     return html.Section([
         dcc.Graph(
-            id='Airbus_market_share_yearly',
+            id='Airbus_market_share',
             figure=market_share_layout,
             config={
                     'displayModeBar': False
@@ -69,5 +66,5 @@ def layout():
         )
     ],
         className='section',
-        id='section_market_share_yearly'
+        id='section_market_share'
     )
