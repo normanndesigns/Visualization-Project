@@ -77,8 +77,8 @@ html {
 .control_tower {
   height: 100%;
   position: absolute;
-  left: -100px;
-  bottom: -60px;
+  left: -50px;
+  bottom: -30px;
 }
 
 .ticket {
@@ -91,7 +91,7 @@ html {
 .plane_flying {
   width: 30%;
   position: absolute;
-  bottom: -200px;
+  bottom: -100px;
   right: 15%;
 }
 
