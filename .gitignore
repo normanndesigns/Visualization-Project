@@ -4,6 +4,7 @@
 /dataset/Boeing BS/
 /dataset/special events data set.xlsx
 Project.pdf
-/__pycache__/
+__pycache__/
 Backup.py
 temp
+*.psd
