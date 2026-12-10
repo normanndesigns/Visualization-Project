@@ -216,7 +216,7 @@ net_order_layout.add_annotation(
     showarrow=False,
     yanchor='top',
     font=dict(
-        size=22,
+        size=20,
         color=colors.font_color
     ),
     borderpad=4,

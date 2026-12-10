@@ -374,25 +374,25 @@ html {
   rotate: 5deg;
 }
 .headline:nth-of-type(4) {
-  bottom: 75px;
+  bottom: 50px;
   left: 80px;
   position: absolute;
   rotate: 5deg;
 }
 .headline:nth-of-type(5) {
-  bottom: 75px;
+  bottom: 50px;
   position: absolute;
   rotate: 5deg;
   right: 22%;
 }
 .headline:nth-of-type(6) {
-  bottom: 75px;
+  bottom: 50px;
   right: -45px;
   position: absolute;
   rotate: -5deg;
 }
 .headline:nth-of-type(7) {
-  bottom: 75px;
+  bottom: 50px;
   position: absolute;
   rotate: -2deg;
   left: 26%;

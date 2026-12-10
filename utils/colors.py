@@ -7,13 +7,13 @@ boeing_color = "#3e3584"
 # boeing_color = "#C25236"
 # airbus_color = '#0044C2'
 # boeing_color = '#EF4DC7'
-dot_color = '#288046'
+dot_color = '#98a03e'
 # dot_color = '#EF4DC7'
 # airbus_color = '#FF5722'
 # boeing_color = '#0044C2'
 font_family = 'LosingGrip'
 font_color = '#2a3f5f'
-highlight_color = '#84889b'
+highlight_color = '#3e3584'
 
 def hex_to_rgba(hex_color, alpha=1.0):
     hex_color = hex_color.lstrip('#')

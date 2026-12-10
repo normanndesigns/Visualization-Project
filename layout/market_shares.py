@@ -53,6 +53,40 @@ market_share_layout.update_xaxes(
     tickformat="%Y Q%q"
 )
 
+market_share_layout.add_layout_image(
+    dict(
+        source='../assets/Boeing_Logo.svg',
+        xref='paper',
+        yref='paper',
+        x=0.05,
+        y=0.9,
+        sizex=0.32,
+        sizey=0.12,
+        xanchor='left',
+        yanchor='top',
+        sizing='contain',
+        opacity=1,
+        layer='above'
+    )
+)
+
+market_share_layout.add_layout_image(
+    dict(
+        source='../assets/Airbus_Logo.svg',
+        xref='paper',
+        yref='paper',
+        x=0.92,
+        y=0.1,
+        sizex=0.20,
+        sizey=0.12,
+        xanchor='right',
+        yanchor='bottom',
+        sizing='contain',
+        opacity=1,
+        layer='above'
+    )
+)
+
 
 def layout():
     return html.Section([

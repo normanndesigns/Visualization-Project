@@ -8,3 +8,13 @@ __pycache__/
 Backup.py
 temp
 *.psd
+callbacks/__pycache__/infobox.cpython-314.pyc
+callbacks/__pycache__/overlay.cpython-314.pyc
+callbacks/__pycache__/utils.cpython-314.pyc
+layout/__pycache__/cumulative_net_orders.cpython-314.pyc
+layout/__pycache__/market_shares.cpython-314.pyc
+layout/__pycache__/net_orders.cpython-314.pyc
+utils/__pycache__/__init__.cpython-314.pyc
+utils/__pycache__/colors.cpython-314.pyc
+utils/__pycache__/data.cpython-314.pyc
+utils/__pycache__/Spike_data.cpython-314.pyc
