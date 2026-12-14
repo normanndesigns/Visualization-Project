@@ -4,87 +4,109 @@ from utils import (
     data
 )
 import plotly.graph_objects as go
+import numpy as np
 
 market_share = data.market_shares
+x = list(range(len(market_share)))
+
+airbus = market_share['Airbus Percentage'].to_numpy()
+boeing = market_share['Boeing Percentage'].to_numpy()
+
+valid = np.isfinite(airbus) & np.isfinite(boeing)
 market_share_layout = go.Figure()
 
+# Airbus
 market_share_layout.add_trace(go.Scatter(
-    x=market_share['Period'],
-    y=market_share['Airbus Percentage'],
-    name='Airbus Market Share',
+    x=x,
+    y=np.where(valid, airbus, np.nan),
     mode='lines',
-    stackgroup='one',
-    line=dict(color=colors.hex_to_rgba(colors.airbus_color, 1), width=0),
-    fillcolor=colors.hex_to_rgba(colors.airbus_color, 1),
-    hovertemplate='%{fullData.name}: %{y:.2f}%<extra></extra>'
+    name='Airbus',
+    line=dict(color=colors.airbus_color, width=1),
+    fill='tozeroy',
+    fillcolor=colors.airbus_color,
+    connectgaps=False,
+    hovertemplate=(
+        'Period: %{customdata}<br>'
+        'Airbus: %{y:.1f}%<extra></extra>'
+    ),
+    customdata=market_share['Period']
 ))
 
+# Boeing
 market_share_layout.add_trace(go.Scatter(
-    x=market_share['Period'],
-    y=market_share['Boeing Percentage'],
-    name='Boeing Market Share',
+    x=x,
+    y=np.where(valid, 100, np.nan),
     mode='lines',
-    stackgroup='one',
-    line=dict(color=colors.hex_to_rgba(colors.boeing_color, 1), width=0),
-    fillcolor=colors.hex_to_rgba(colors.boeing_color, 1),
-    hovertemplate='%{fullData.name}: %{y:.2f}%<extra></extra>'
+    name='Boeing',
+    line=dict(color=colors.boeing_color, width=1),
+    fill='tonexty',
+    fillcolor=colors.boeing_color,
+    connectgaps=False,
+    customdata=np.column_stack([
+        market_share['Period'],
+        boeing
+    ]),
+    hovertemplate=(
+        'Period: %{customdata[0]}<br>'
+        'Boeing: %{customdata[1]:.1f}%<extra></extra>'
+    )
+))
+
+# Unavailable data area
+market_share_layout.add_trace(go.Scatter(
+    x=x,
+    y=np.where(~valid, 100, np.nan),
+    mode='lines',
+    name='Unavailable data',
+    line=dict(width=0),
+    fill='tozeroy',
+    fillcolor='white',
+    fillpattern=dict(
+        shape='/',
+        fgcolor='gray',
+        bgcolor='white',
+        size=8,
+        solidity=0.3
+    ),
+    connectgaps=False,
+    hovertemplate=(
+        'Period: %{customdata}<br>'
+        'Market share: Unavailable'
+        '<extra></extra>'
+    ),
+    customdata=market_share['Period']
 ))
 
 # Layout
 market_share_layout.update_layout(
-    title='Airbus vs Boeing Yearly Gross Order Market Share',
-    xaxis_title='Year',
-    yaxis_title='Market Share (%)',
+    title='Airbus vs Boeing - Market Share',
+
+    xaxis=dict(
+        title='Half-year period',
+        tickmode='array',
+        tickvals=x,
+        ticktext=market_share['Period']
+    ),
+
+    yaxis=dict(
+        title='Market share (%)',
+        range=[0, 100],
+        ticksuffix='%'
+    ),
+
     hovermode='x unified',
     template='plotly_white',
-    paper_bgcolor=colors.bg_color,
-    plot_bgcolor=colors.bg_color,
-    font=dict(family=colors.font_family, size=22)
-)
 
-market_share_layout.update_yaxes(
-    ticklabelstandoff=10,
-    range=[0, 100]
-)
-
-market_share_layout.update_xaxes(
-    ticklabelstandoff=10,
-    dtick="M3",
-    tickformat="%Y Q%q"
-)
-
-market_share_layout.add_layout_image(
-    dict(
-        source='../assets/Boeing_Logo.svg',
-        xref='paper',
-        yref='paper',
-        x=0.05,
-        y=0.9,
-        sizex=0.32,
-        sizey=0.12,
-        xanchor='left',
-        yanchor='top',
-        sizing='contain',
-        opacity=1,
-        layer='above'
-    )
-)
-
-market_share_layout.add_layout_image(
-    dict(
-        source='../assets/Airbus_Logo.svg',
-        xref='paper',
-        yref='paper',
-        x=0.92,
-        y=0.1,
-        sizex=0.20,
-        sizey=0.12,
+    legend=dict(
+        orientation='h',
+        y=1.02,
+        x=1,
         xanchor='right',
-        yanchor='bottom',
-        sizing='contain',
-        opacity=1,
-        layer='above'
-    )
+        yanchor='bottom'
+    ),
+
+    plot_bgcolor=colors.bg_color,
+    paper_bgcolor=colors.bg_color
 )
 
 

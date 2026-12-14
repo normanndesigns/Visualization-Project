@@ -77,21 +77,21 @@ html {
 .control_tower {
   height: 100%;
   position: absolute;
-  left: -50px;
-  bottom: -30px;
+  left: 0px;
+  bottom: 0px;
 }
 
 .ticket {
   width: 25%; 
   position: absolute;
-  top: -110px;
+  top: 40px;
   right: 5%;
 }
 
 .plane_flying {
   width: 30%;
   position: absolute;
-  bottom: -120px;
+  bottom: 25px;
   right: 15%;
 }
 
@@ -273,11 +273,11 @@ html {
   cursor: pointer;
 }
 
-[id$="_Hover"]:not([id$="_Text_Hover"]) {
-  opacity: 0;
+/* [id$="_Hover"]:not([id$="_Text_Hover"]):hover {
+  opacity: 1;
   cursor: pointer;
   transition: opacity 0.2s ease-in-out;
-}
+} */
 
 [id^="Text_For_"] {
   opacity: 0;
@@ -285,9 +285,9 @@ html {
   transition: opacity 0.2s ease-in-out;
 }
 
-.selected {
+/* .selected {
   opacity: 0.4 !important;
-}
+} */
 
 .show {
   opacity: 1 !important;
@@ -381,7 +381,7 @@ html {
 
 .headline {
   position: absolute;
-  width: 30vw;
+  width: 22vw;
 }
 
 .headline > img {
@@ -401,25 +401,25 @@ html {
 }
 .headline:nth-of-type(3) {
   top: 35px;
-  right: -40px;
+  right: 50px;
   position: absolute;
   rotate: 5deg;
 }
 .headline:nth-of-type(4) {
   bottom: 15px;
-  left: 80px;
+  left: 63px;
   position: absolute;
-  rotate: 5deg;
+  rotate: 6deg;
 }
 .headline:nth-of-type(5) {
   bottom: 15px;
   position: absolute;
   rotate: 5deg;
-  right: 22%;
+  right: 25%;
 }
 .headline:nth-of-type(6) {
   bottom: 15px;
-  right: -45px;
+  right: 30px;
   position: absolute;
   rotate: -5deg;
 }
@@ -427,27 +427,27 @@ html {
   bottom: 15px;
   position: absolute;
   rotate: -2deg;
-  left: 23%;
+  left: 32%;
 }
 .headline:nth-of-type(8) {
-  right: 15%;
+  right: 22%;
   top: 13%;
   rotate: -3deg;
 }
 .headline:nth-of-type(9) {
-    left: 20%;
-    top: 15%;
-    rotate: 2deg;
+  left: 23%;
+  top: 15%;
+  rotate: 2deg;
 }
 .headline:nth-of-type(10) {
-    left: 10%;
-    bottom: 15%;
-    rotate: 2deg;
-}
-.headline:nth-of-type(11) {
-  right: 9%;
+  left: 16%;
   bottom: 13%;
   rotate: -3deg;
+}
+.headline:nth-of-type(11) {
+  right: 16%;
+  bottom: 14%;
+  rotate: -2deg;
 }
 .headlines_center {
   display: flex;

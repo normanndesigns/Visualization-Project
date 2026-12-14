@@ -74,7 +74,7 @@ net_order_layout.update_xaxes(
 )
 
 net_order_layout.update_yaxes(
-    range=[-250, 1750]
+    range=[-250, 1600]
 )
 
 net_order_layout.add_trace(
@@ -94,7 +94,7 @@ net_order_layout.add_trace(
 )
 net_order_layout.add_annotation(
     x='2018-10-01',
-    y=0.55,
+    y=0.4,
     xref='x',
     yref='paper',
     text='Lion Air accident: October 29, 2018',
@@ -124,7 +124,7 @@ net_order_layout.add_trace(
 )
 net_order_layout.add_annotation(
     x='2019-03-01',
-    y=0.55,
+    y=0.4,
     xref='x',
     yref='paper',
     text='Ethiopian Airlines accident: March 10, 2019',
@@ -154,7 +154,7 @@ net_order_layout.add_trace(
 )
 net_order_layout.add_annotation(
     x='2020-03-01',
-    y=0.55,
+    y=0.4,
     xref='x',
     yref='paper',
     text='COVID-19',
@@ -176,7 +176,7 @@ net_order_layout.add_trace(
             color=colors.hex_to_rgba(colors.highlight_color, 0.3),
             symbol='square'
         ),
-        name='2018 - 2020 Period',
+        name='2019 grounding period',
         uid='period_overlay',
         showlegend=True,
         visible='legendonly',
@@ -209,29 +209,39 @@ net_order_layout.add_annotation(
         'recorded more cancellations than new orders for the first time<br>'
         'in decades. Airbus, in contrast, continued to win large orders.'
     ),
-    x='2019-07-01',
-    y=1750,
-    xref='x',
-    yref='y',
-    showarrow=False,
+    x=0.52,
+    y=0.7,
+    xref='paper',
+    yref='paper',
+
+    showarrow=True,
+    ax=250,
+    ay=-250,
+    axref='pixel',
+    ayref='pixel',
+    arrowhead=2,
+    arrowsize=1.5,
+    arrowwidth=2,
+    arrowcolor=colors.font_color,
+
+    xanchor='center',
     yanchor='top',
-    font=dict(
-        size=20,
-        color=colors.font_color
-    ),
+
+    font=dict(size=20, color=colors.font_color),
     borderpad=4,
+    bgcolor='rgba(255,255,255,0.8)',
     name='overlay_net',
     visible=False,
-    
 )
+
 net_order_layout.update_layout(
     shapes=[
         dict(
             type='rect',
-            x0='2018-01-01',
-            x1='2021-01-01',
+            x0='2019-03-10',
+            x1='2020-11-18',
             y0=-250,
-            y1=1750,
+            y1=1700,
             xref='x',
             yref='y',
             fillcolor=colors.hex_to_rgba(colors.highlight_color, 0.1),
@@ -250,7 +260,7 @@ net_order_layout.update_layout(
             x0='2020-01-30',
             x1='2023-05-05',
             y0=-250,
-            y1=1500,
+            y1=1700,
             xref='x',
             yref='y',
             fillcolor=colors.hex_to_rgba(colors.highlight_color, 0.1),

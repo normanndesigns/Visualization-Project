@@ -262,7 +262,7 @@ cumulative_net_orders_layout.add_trace(go.Scatter(
           "It ignores the COVID-19 slump, so the real loss<br>"
           "caused by the crisis is likely somewhat smaller."],
     textposition='middle center',
-    textfont=dict(size=15, color=colors.font_color),
+    textfont=dict(size=18, color=colors.font_color),
     legendgroup='trend', showlegend=False, hoverinfo='skip',
     visible='legendonly',
 ))
