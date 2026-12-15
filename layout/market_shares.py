@@ -26,7 +26,7 @@ market_share_layout.add_trace(go.Scatter(
     fillcolor=colors.airbus_color,
     connectgaps=False,
     hovertemplate=(
-        'Period: %{customdata}<br>'
+        'Period: %{customdata}'
         'Airbus: %{y:.1f}%<extra></extra>'
     ),
     customdata=market_share['Period']
@@ -47,7 +47,7 @@ market_share_layout.add_trace(go.Scatter(
         boeing
     ]),
     hovertemplate=(
-        'Period: %{customdata[0]}<br>'
+        'Period: %{customdata[0]}'
         'Boeing: %{customdata[1]:.1f}%<extra></extra>'
     )
 ))
@@ -70,7 +70,7 @@ market_share_layout.add_trace(go.Scatter(
     ),
     connectgaps=False,
     hovertemplate=(
-        'Period: %{customdata}<br>'
+        'Period: %{customdata}'
         'Market share: Unavailable'
         '<extra></extra>'
     ),
@@ -82,18 +82,21 @@ market_share_layout.add_annotation(
     xref='x',
     yref='y',
     text='''
-During the grounding of the 737 MAX, Boeing <br>
-lost more orders than it won. Because Boeing\'s <br>
-net orders were negative, no market share <br>
-can be calculated for this period. Look at<br>
-both sides of the gap: compare the market <br>
-before and after the crisis. Who won most of<br>
-the orders before the crashes, and who leads <br>
-once the 737 MAX is flying again?''',
+During the grounding of the <br> 
+737 MAX, Boeing lost more orders <br> 
+than it won. Because Boeing\'s net <br> 
+orders were negative, no market <br> 
+share can be calculated for this <br>
+period. Look at both sides of the <br> 
+gap: compare the market before and <br>
+after the crisis. Who won most of <br> 
+the orders before the crashes, and <br> 
+who leads once the 737 MAX is <br> 
+flying again?''',
     showarrow=False,
     font=dict(
         color='black',
-        size=16,
+        size=20,
         family=colors.font_family
     ),
     bgcolor='rgba(255,255,255,1)',
