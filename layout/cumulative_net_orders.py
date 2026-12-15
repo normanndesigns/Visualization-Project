@@ -61,6 +61,7 @@ cumulative_net_orders_layout.add_trace(
         ),
         showlegend=True,
         uid='lion_line',
+        hoverinfo='skip'
     )
 )
 cumulative_net_orders_layout.add_annotation(
@@ -90,6 +91,7 @@ cumulative_net_orders_layout.add_trace(
         ),
         showlegend=True,
         uid='ethiopian_line',
+        hoverinfo='skip'
     )
 )
 cumulative_net_orders_layout.add_annotation(
@@ -108,7 +110,7 @@ cumulative_net_orders_layout.add_annotation(
 )
 cumulative_net_orders_layout.add_trace(
     go.Scatter(
-        x=['2020-03-01', '2020-03-01'],
+        x=['2020-01-30', '2020-01-30'],
         y=[0, 8000],
         mode='lines',
         name='COVID-19',
@@ -117,12 +119,13 @@ cumulative_net_orders_layout.add_trace(
             dash='dash',
             color=colors.hex_to_rgba(colors.font_color),
         ),
-        showlegend=True,
+        showlegend=False,
         uid='covid_line',
+        hoverinfo='skip'
     )
 )
 cumulative_net_orders_layout.add_annotation(
-    x='2020-03-01',
+    x='2020-01-30',
     y=0.75,
     xref='x',
     yref='paper',

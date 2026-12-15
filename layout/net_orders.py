@@ -139,7 +139,7 @@ net_order_layout.add_annotation(
 
 net_order_layout.add_trace(
     go.Scatter(
-        x=['2020-03-01', '2020-03-01'],
+        x=['2020-01-30', '2020-01-30'],
         y=[0, 950],
         mode='lines',
         name='COVID-19',
@@ -153,7 +153,7 @@ net_order_layout.add_trace(
     )
 )
 net_order_layout.add_annotation(
-    x='2020-03-01',
+    x='2020-01-30',
     y=0.4,
     xref='x',
     yref='paper',
