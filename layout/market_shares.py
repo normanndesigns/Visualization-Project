@@ -63,7 +63,7 @@ market_share_layout.add_trace(go.Scatter(
     fillcolor='white',
     fillpattern=dict(
         shape='/',
-        fgcolor='gray',
+        fgcolor='lightgray',
         bgcolor='white',
         size=8,
         solidity=0.3
