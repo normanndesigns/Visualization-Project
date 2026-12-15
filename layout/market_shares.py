@@ -26,7 +26,7 @@ market_share_layout.add_trace(go.Scatter(
     fillcolor=colors.airbus_color,
     connectgaps=False,
     hovertemplate=(
-        'Period: %{customdata}'
+        'Period: %{customdata}<br>'
         'Airbus: %{y:.1f}%<extra></extra>'
     ),
     customdata=market_share['Period']
@@ -47,7 +47,7 @@ market_share_layout.add_trace(go.Scatter(
         boeing
     ]),
     hovertemplate=(
-        'Period: %{customdata[0]}'
+        'Period: %{customdata[0]}<br>'
         'Boeing: %{customdata[1]:.1f}%<extra></extra>'
     )
 ))
@@ -70,7 +70,7 @@ market_share_layout.add_trace(go.Scatter(
     ),
     connectgaps=False,
     hovertemplate=(
-        'Period: %{customdata}'
+        'Period: %{customdata}<br>'
         'Market share: Unavailable'
         '<extra></extra>'
     ),
@@ -144,21 +144,55 @@ market_share_layout.add_hline(
 )
 
 market_share_layout.add_annotation(
-    x=1,
+    x=0,
     y=50,
     xref='paper',
     yref='y',
     text='50%',
     showarrow=False,
     font=dict(
-        color='white',
+        color='black',
         size=16,
         family=colors.font_family
     ),
     xanchor='right',
     yanchor='bottom',
-    xshift=-5,
-    yshift=5
+    xshift=0,
+    yshift=-12.5
+)
+
+market_share_layout.add_layout_image(
+    dict(
+        source='../assets/Boeing_Logo.svg',
+        xref='paper',
+        yref='paper',
+        x=0.05,
+        y=0.9,
+        sizex=0.32,
+        sizey=0.12,
+        xanchor='left',
+        yanchor='top',
+        sizing='contain',
+        opacity=1,
+        layer='above'
+    )
+)
+
+market_share_layout.add_layout_image(
+    dict(
+        source='../assets/Airbus_Logo.svg',
+        xref='paper',
+        yref='paper',
+        x=0.92,
+        y=0.1,
+        sizex=0.18,
+        sizey=0.10,
+        xanchor='right',
+        yanchor='bottom',
+        sizing='contain',
+        opacity=1,
+        layer='above'
+    )
 )
 
 def layout():
