@@ -145,7 +145,7 @@ cumulative_net_orders_layout.add_trace(
             color=colors.hex_to_rgba(colors.highlight_color, 0.3),
             symbol='square'
         ),
-        name='2018 - 2020 Period',
+        name='2019 grounding period',
         uid='period_overlay',
         showlegend=True,
         visible='legendonly',
@@ -173,8 +173,8 @@ cumulative_net_orders_layout.update_layout(
     shapes=[
         dict(
             type='rect',
-            x0='2018-01-01',
-            x1='2021-01-01',
+            x0='2019-03-10',
+            x1='2020-11-18',
             y0=-250,
             y1=8150,
             xref='x',

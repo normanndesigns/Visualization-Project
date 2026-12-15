@@ -76,6 +76,30 @@ market_share_layout.add_trace(go.Scatter(
     ),
     customdata=market_share['Period']
 ))
+market_share_layout.add_annotation(
+    x=9.5,
+    y=50,
+    xref='x',
+    yref='y',
+    text='''
+During the grounding of the 737 MAX, Boeing <br>
+lost more orders than it won. Because Boeing\'s <br>
+net orders were negative, no market share <br>
+can be calculated for this period. Look at<br>
+both sides of the gap: compare the market <br>
+before and after the crisis. Who won most of<br>
+the orders before the crashes, and who leads <br>
+once the 737 MAX is flying again?''',
+    showarrow=False,
+    font=dict(
+        color='black',
+        size=16,
+        family=colors.font_family
+    ),
+    bgcolor='rgba(255,255,255,1)',
+    xanchor='center',
+    yanchor='middle'
+)
 
 # Layout
 market_share_layout.update_layout(
@@ -106,9 +130,33 @@ market_share_layout.update_layout(
     ),
 
     plot_bgcolor=colors.bg_color,
-    paper_bgcolor=colors.bg_color
+    paper_bgcolor=colors.bg_color,
+    font=dict(family=colors.font_family, size=16)
+)
+market_share_layout.add_hline(
+    y=50,
+    line_dash='dash',
+    line_color='white',
+    line_width=1.5
 )
 
+market_share_layout.add_annotation(
+    x=1,
+    y=50,
+    xref='paper',
+    yref='y',
+    text='50%',
+    showarrow=False,
+    font=dict(
+        color='white',
+        size=16,
+        family=colors.font_family
+    ),
+    xanchor='right',
+    yanchor='bottom',
+    xshift=-5,
+    yshift=5
+)
 
 def layout():
     return html.Section([
