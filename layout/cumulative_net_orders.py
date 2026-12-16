@@ -80,7 +80,7 @@ cumulative_net_orders_layout.add_annotation(
 )
 cumulative_net_orders_layout.add_trace(
     go.Scatter(
-        x=['2019-03-01', '2019-03-01'],
+        x=['2019-03-10', '2019-03-10'],
         y=[0, 8000],
         mode='lines',
         name='Ethiopian Airlines accident',
@@ -95,7 +95,7 @@ cumulative_net_orders_layout.add_trace(
     )
 )
 cumulative_net_orders_layout.add_annotation(
-    x='2019-03-01',
+    x='2019-03-10',
     y=0.75,
     xref='x',
     yref='paper',
